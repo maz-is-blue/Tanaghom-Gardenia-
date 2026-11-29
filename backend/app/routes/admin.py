@@ -489,6 +489,85 @@ def music_delete(item_id):
     flash('Deleted.', 'success')
     return redirect(url_for('admin.music_page'))
 
+# ── stories ──────────────────────────────────────────────────────────────────
+
+@admin_bp.route('/stories')
+@login_required
+def stories_page():
+    return render_template('admin/stories_page.html', active='stories',
+                           data=load('stories', {'items': []}))
+
+@admin_bp.route('/stories/add', methods=['POST'])
+@login_required
+def stories_add():
+    data  = load('stories', {'items': []})
+    items = data.get('items', [])
+    new_id = max((i['id'] for i in items), default=0) + 1
+
+    image = ''
+    f = request.files.get('image')
+    if f and f.filename and _allowed(f.filename, ALLOWED_IMG):
+        fname = 'story_{}_{}'.format(new_id, secure_filename(f.filename))
+        dest  = os.path.join(_upload_dir(), 'stories', fname)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        f.save(dest)
+        image = '/static/uploads/stories/' + fname
+
+    try:
+        order = int(request.form.get('order', len(items) + 1))
+    except ValueError:
+        order = len(items) + 1
+
+    items.append({
+        'id': new_id,
+        'title_en': request.form.get('title_en', ''),
+        'title_ar': request.form.get('title_ar', ''),
+        'text_en': request.form.get('text_en', ''),
+        'text_ar': request.form.get('text_ar', ''),
+        'image': image,
+        'link': request.form.get('link', ''),
+        'visible': request.form.get('visible') == 'on',
+        'order': order,
+    })
+    data['items'] = items
+    save_content('stories', data)
+    flash('Story added.', 'success')
+    return redirect(url_for('admin.stories_page'))
+
+@admin_bp.route('/stories/edit/<int:item_id>', methods=['POST'])
+@login_required
+def stories_edit(item_id):
+    data = load('stories', {'items': []})
+    for item in data.get('items', []):
+        if item['id'] == item_id:
+            for k in ('title_en', 'title_ar', 'text_en', 'text_ar', 'link'):
+                item[k] = request.form.get(k, item.get(k, ''))
+            item['visible'] = request.form.get('visible') == 'on'
+            try:
+                item['order'] = int(request.form.get('order', item.get('order', 0)))
+            except ValueError:
+                pass
+            f = request.files.get('image')
+            if f and f.filename and _allowed(f.filename, ALLOWED_IMG):
+                fname = 'story_{}_{}'.format(item_id, secure_filename(f.filename))
+                dest  = os.path.join(_upload_dir(), 'stories', fname)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                f.save(dest)
+                item['image'] = '/static/uploads/stories/' + fname
+            break
+    save_content('stories', data)
+    flash('Saved.', 'success')
+    return redirect(url_for('admin.stories_page'))
+
+@admin_bp.route('/stories/delete/<int:item_id>', methods=['POST'])
+@login_required
+def stories_delete(item_id):
+    data = load('stories', {'items': []})
+    data['items'] = [i for i in data.get('items', []) if i['id'] != item_id]
+    save_content('stories', data)
+    flash('Deleted.', 'success')
+    return redirect(url_for('admin.stories_page'))
+
 # ── calendar ─────────────────────────────────────────────────────────────────
 
 CALENDAR_FIELDS = ('title_en', 'title_ar', 'date', 'end_date', 'time',

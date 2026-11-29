@@ -33,4 +33,5 @@ def load_all():
         'music':    load('music', {'items': [], 'display_limit': 999}),
         'choirs':   load('choirs', {}),
         'calendar': load('calendar', {'events': []}),
+        'stories':  load('stories', {'items': []}),
     }

@@ -25,3 +25,7 @@ def music():
 @pages_bp.route('/calendar')
 def calendar():
     return render_template('calendar.html', active='calendar')
+
+@pages_bp.route('/stories')
+def stories():
+    return render_template('stories.html', active='stories')

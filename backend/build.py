@@ -23,6 +23,7 @@ PAGES = [
     ('/gallery', 'gallery/index.html'),
     ('/music',   'music/index.html'),
     ('/calendar','calendar/index.html'),
+    ('/stories', 'stories/index.html'),
 ]
 
 def make_replacements(base):

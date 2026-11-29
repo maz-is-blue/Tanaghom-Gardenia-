@@ -1,0 +1,130 @@
+{% extends 'admin/base.html' %}
+{% block title %}Stories{% endblock %}
+{% block page_title %}Stories{% endblock %}
+
+{% block content %}
+{% set items = data.get('items', []) | sort(attribute='order') %}
+
+<div class="card">
+  <div class="card-title">Stories <span class="tag">{{ items|length }} items</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">These appear on the public Stories page (<code style="background:var(--surf2);padding:2px 6px;border-radius:2px">/stories</code>). Only items marked "Visible" show up.</p>
+
+  {% for s in items %}
+  <div style="background:var(--surf2);border:1px solid var(--line);border-radius:4px;padding:20px;margin-bottom:18px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div style="font-family:'Playfair Display',serif;font-size:17px">{{ s.title_en }}</div>
+      {% if s.visible %}
+      <div class="badge b-sage">Visible</div>
+      {% else %}
+      <div class="badge b-gray">Hidden</div>
+      {% endif %}
+    </div>
+
+    {% if s.image %}
+    <div style="margin-bottom:14px">
+      <img src="{{ s.image }}" alt="" style="height:70px;width:70px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/admin/stories/edit/{{ s.id }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="frow">
+        <div class="fg">
+          <label>Title — English</label>
+          <input type="text" name="title_en" value="{{ s.title_en }}">
+        </div>
+        <div class="fg">
+          <label>Title — Arabic</label>
+          <input type="text" name="title_ar" value="{{ s.title_ar }}" class="ar">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Short Text — English</label>
+          <textarea name="text_en">{{ s.text_en }}</textarea>
+        </div>
+        <div class="fg">
+          <label>Short Text — Arabic</label>
+          <textarea name="text_ar" class="ar">{{ s.text_ar }}</textarea>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Link (optional)</label>
+          <input type="text" name="link" value="{{ s.link }}" placeholder="https://...">
+        </div>
+        <div class="fg">
+          <label>Order (lower shows first)</label>
+          <input type="number" name="order" value="{{ s.order }}" style="max-width:120px">
+        </div>
+      </div>
+      <div class="frow single">
+        <div class="fg">
+          <label>Image</label>
+          <input type="file" name="image" accept="image/*" style="padding:10px">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12px;color:var(--gray-lt);cursor:pointer">
+        <input type="checkbox" name="visible" {% if s.visible %}checked{% endif %} style="width:auto">
+        Visible on the public site
+      </label>
+      <button type="submit" class="btn btn-gold">Save</button>
+    </form>
+    <form method="POST" action="/admin/stories/delete/{{ s.id }}" style="margin-top:10px" onsubmit="return confirm('Delete this story permanently? To just hide it, uncheck Visible instead and Save.')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+  </div>
+  {% else %}
+  <p style="color:var(--gray);font-size:13px">No stories yet. Add one below.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-title">Add a New Story <span class="tag">New</span></div>
+  <form method="POST" action="/admin/stories/add" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="frow">
+      <div class="fg">
+        <label>Title — English</label>
+        <input type="text" name="title_en" placeholder="Story title">
+      </div>
+      <div class="fg">
+        <label>Title — Arabic</label>
+        <input type="text" name="title_ar" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Short Text — English</label>
+        <textarea name="text_en"></textarea>
+      </div>
+      <div class="fg">
+        <label>Short Text — Arabic</label>
+        <textarea name="text_ar" class="ar"></textarea>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Link (optional)</label>
+        <input type="text" name="link" placeholder="https://...">
+      </div>
+      <div class="fg">
+        <label>Order (lower shows first)</label>
+        <input type="number" name="order" placeholder="10" style="max-width:120px">
+      </div>
+    </div>
+    <div class="frow single">
+      <div class="fg">
+        <label>Image</label>
+        <input type="file" name="image" accept="image/*" style="padding:10px">
+      </div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12px;color:var(--gray-lt);cursor:pointer">
+      <input type="checkbox" name="visible" checked style="width:auto">
+      Visible on the public site
+    </label>
+    <button type="submit" class="btn btn-gold">Add</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stories · Tanaghom Gardenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1795936923" />
+
+<style>
+  .stories-section { padding: 70px 36px 130px; max-width: 1100px; margin: 0 auto; }
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .story-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .story-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .story-image {
+    aspect-ratio: 4 / 3;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .story-image img { width: 100%; height: 100%; object-fit: cover; }
+  .story-image-placeholder { font-size: 40px; color: var(--sage); opacity: 0.6; }
+  .story-body { padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .story-body h3 { font-size: 20px; line-height: 1.3; }
+  .story-body h3.ar { margin-top: 2px; font-size: 18px; }
+  .story-body p { font-size: 13.5px; color: var(--gray); line-height: 1.6; }
+  .story-body .text-link { margin-top: auto; padding-top: 10px; font-size: 11px; }
+  .stories-empty { color: var(--gray); font-size: 14px; padding: 20px 0; }
+</style>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/Tanaghom-Gardenia-/static/img/favicon-32.png?v=1790645068" />
+<link rel="icon" type="image/png" sizes="16x16" href="/Tanaghom-Gardenia-/static/img/favicon-16.png?v=1790645068" />
+<link rel="apple-touch-icon" sizes="180x180" href="/Tanaghom-Gardenia-/static/img/apple-touch-icon.png?v=1790645068" />
+<script>
+// Runs before paint. On the live site the server already rendered the
+// correct lang/dir from a cookie (see app/__init__.py's inject_lang), so
+// this is a no-op there. It only matters for the static export (build.py),
+// which has no per-visitor request to read a cookie from at build time and
+// always bakes in "en" -- this picks the saved choice back up from
+// localStorage so that export doesn't silently ignore it either.
+(function () {
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'ar' || saved === 'en') {
+      document.documentElement.lang = saved;
+      document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body data-page="stories">
+
+
+
+<!-- ─── NAV ─── -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/Tanaghom-Gardenia-/" class="logo-mark">
+      <img class="logo-full" style="height:64px;width:auto;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/Tanaghom-Gardenia-/" ><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/about/" ><span class="en">About</span><span class="ar">عن الجمعية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/" ><span class="en">Choirs</span><span class="ar">الجوقات</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/" ><span class="en">Gallery</span><span class="ar">المعرض</span></a></li>
+        <li><a href="/music" ><span class="en">Music</span><span class="ar">الموسيقى</span></a></li>
+        <li><a href="/calendar" ><span class="en">Calendar</span><span class="ar">التقويم</span></a></li>
+        <li><a href="/stories" class="current"><span class="en">Stories</span><span class="ar">القصص</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button data-lang="ar" class="">AR</button>
+        <button data-lang="en" class="active">EN</button>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ─── PAGE HEAD ─── -->
+<section class="page-head">
+  
+  <div class="clef clef-badge" style="background-color:rgba(160,160,160,0.10);-webkit-mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="breadcrumb">
+      <span class="en"><a href="/Tanaghom-Gardenia-/">Home</a><span class="sep">/</span><span>Stories</span></span>
+      <span class="ar"><a href="/Tanaghom-Gardenia-/">الرئيسية</a><span class="sep">/</span><span>القصص</span></span>
+    </div>
+    <div class="section-eyebrow en">Voices &amp; Journeys</div>
+    <div class="section-eyebrow ar">أصوات ومسارات</div>
+    <h1 class="en">Our <em>Stories</em></h1>
+    <span class="ar">قصصنا</span>
+    <p class="lede en">Real voices from the people behind our choirs — their journeys, in their own words.</p>
+    <p class="lede ar" style="font-family: 'Zain', sans-serif;">أصوات حقيقية من الأشخاص وراء جوقاتنا — مسيراتهم، بكلماتهم.</p>
+  </div>
+</section>
+
+
+
+<section class="stories-section">
+  
+  <div class="stories-grid">
+    
+    <div class="story-card">
+      <div class="story-image">
+        
+          <div class="story-image-placeholder">✦</div>
+        
+      </div>
+      <div class="story-body">
+        <h3 class="en">PLACEHOLDER — Story 1</h3>
+        <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — قصة 1</h3>
+        <p class="en">Ask the client for the real story text.</p>
+        <p class="ar" style="font-family:'Zain',sans-serif;">يرجى من العميل تزويدنا بنص القصة الفعلي.</p>
+        
+      </div>
+    </div>
+    
+    <div class="story-card">
+      <div class="story-image">
+        
+          <div class="story-image-placeholder">✦</div>
+        
+      </div>
+      <div class="story-body">
+        <h3 class="en">PLACEHOLDER — Story 2</h3>
+        <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — قصة 2</h3>
+        <p class="en">Ask the client for the real story text.</p>
+        <p class="ar" style="font-family:'Zain',sans-serif;">يرجى من العميل تزويدنا بنص القصة الفعلي.</p>
+        
+      </div>
+    </div>
+    
+    <div class="story-card">
+      <div class="story-image">
+        
+          <div class="story-image-placeholder">✦</div>
+        
+      </div>
+      <div class="story-body">
+        <h3 class="en">PLACEHOLDER — Story 3</h3>
+        <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — قصة 3</h3>
+        <p class="en">Ask the client for the real story text.</p>
+        <p class="ar" style="font-family:'Zain',sans-serif;">يرجى من العميل تزويدنا بنص القصة الفعلي.</p>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="footer-marquee-track">
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="logo-full footer-logo" style="height:64px;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+      <p class="en">A non-profit cultural and civic association, founded in Damascus in 2016.</p>
+      <p class="ar">جمعية ثقافية ومدنية غير ربحية، تأسست في دمشق عام 2016.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Explore</h4>
+      <h4 class="ar">استكشف</h4>
+      <ul class="en">
+        <li><a href="/Tanaghom-Gardenia-/about/">About</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">Our Choirs</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">Gallery</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">Events</a></li>
+      </ul>
+      <ul class="ar">
+        <li><a href="/Tanaghom-Gardenia-/about/">عن الجمعية</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">جوقاتنا</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">المعرض</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">الفعاليات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Contact</h4>
+      <h4 class="ar">تواصل معنا</h4>
+      <p class="en">
+        PLACEHOLDER — pending correct address from client<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+      <p class="ar">
+        نص تجريبي — بانتظار العنوان الصحيح من العميل<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Follow</h4>
+      <h4 class="ar">تابعونا</h4>
+      <p class="en">Concerts, rehearsals, and behind-the-scenes — every week.</p>
+      <p class="ar">حفلات وبروفات وكواليس — كل أسبوع.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.3-1.5 1.6-1.5H17V4.3C16.7 4.2 15.7 4 14.6 4 12.4 4 11 5.3 11 7.7v2.8H8.5v3H11V21h2.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <span class="en">© 2026 Tanaghom Gardenia · All rights reserved</span>
+    <span class="ar">© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1795936981"></script>
+
+</body>
+</html>
