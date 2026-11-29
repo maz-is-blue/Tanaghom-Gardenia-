@@ -343,6 +343,30 @@
     color: var(--gray);
   }
   .cd-tanaghom .player .meta-row { color: var(--gray-light); }
+  /* No audio file uploaded yet (or it failed to load) -- a clear,
+     visible state instead of a button that looks live but does
+     nothing when clicked. */
+  .player .no-audio-note { display: none; color: var(--gold); }
+  .player[data-audio-state="none"] .no-audio-note,
+  .player[data-audio-state="error"] .no-audio-note { display: inline; }
+  .player[data-audio-state="none"] .meta-row [data-time],
+  .player[data-audio-state="error"] .meta-row [data-time] { display: none; }
+  .player[data-audio-state="none"] .play-btn,
+  .player[data-audio-state="error"] .play-btn {
+    background: rgba(0,0,0,0.1);
+    color: rgba(0,0,0,0.32);
+    cursor: not-allowed;
+  }
+  .cd-tanaghom .player[data-audio-state="none"] .play-btn,
+  .cd-tanaghom .player[data-audio-state="error"] .play-btn {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.35);
+  }
+  .player[data-audio-state="none"] .play-btn:hover,
+  .player[data-audio-state="error"] .play-btn:hover { transform: none; box-shadow: none; }
+  .player[data-audio-state="none"] .waves,
+  .player[data-audio-state="error"] .waves { cursor: default; opacity: 0.45; }
+  .player[data-audio-state="loading"] .meta-row [data-time] { opacity: 0.5; }
 
   /* ─── voice-mix interactive ─── */
   .voicemix {
@@ -583,7 +607,7 @@
     <div class="section-eyebrow ar">أعمالنا</div>
     <h3 class="section-title"><span class="en">Productions &amp; Albums</span><span class="ar">الأعمال والألبومات</span></h3>
     
-    <div class="player" data-player>
+    <div class="player" data-player data-audio-state="none">
       
       <div class="row1">
         <div class="track-info">
@@ -601,6 +625,7 @@
       <div class="waves" data-waves></div>
       <div class="meta-row">
         <span data-time>0:00</span>
+        <span class="no-audio-note"><span class="en">No audio uploaded yet</span><span class="ar">لا يوجد ملف صوتي مرفوع بعد</span></span>
         <span>4:32</span>
       </div>
     </div>
@@ -735,7 +760,7 @@
     <div class="section-eyebrow ar">ألبومنا</div>
     <h3 class="section-title"><span class="en">صوتي وصوتك — My Voice and Your Voice</span><span class="ar">ألبومنا الخاص</span></h3>
     
-    <div class="player" data-player>
+    <div class="player" data-player data-audio-state="none">
       
       <div class="row1">
         <div class="track-info">
@@ -753,6 +778,7 @@
       <div class="waves" data-waves></div>
       <div class="meta-row">
         <span data-time>0:00</span>
+        <span class="no-audio-note"><span class="en">No audio uploaded yet</span><span class="ar">لا يوجد ملف صوتي مرفوع بعد</span></span>
         <span>3:48</span>
       </div>
     </div>
@@ -855,7 +881,7 @@
 
 <script src="/Tanaghom-Gardenia-/static/js/app.js?v=1785895718"></script>
 
-<script src="/Tanaghom-Gardenia-/static/js/choirs.page.js?v=1786020125"></script>
+<script src="/Tanaghom-Gardenia-/static/js/choirs.page.js?v=1795936805"></script>
 
 </body>
 </html>

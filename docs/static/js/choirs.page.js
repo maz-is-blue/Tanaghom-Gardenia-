@@ -46,6 +46,20 @@ document.querySelectorAll('[data-player]').forEach(player => {
   const audioEl  = player.querySelector('[data-audio]');
   const N = 120;
 
+  // player.dataset.audioState starts as "none" (no file at all -- server
+  // never rendered an <audio> tag) or "loading" (a file is attached; wait
+  // to hear whether it actually loads before treating it as playable).
+  // There is never a fake/simulated playback state: a button with nothing
+  // real behind it visibly shows that, instead of animating as if it works.
+  if (audioEl) {
+    audioEl.addEventListener('canplay', () => {
+      player.dataset.audioState = 'ready';
+    }, { once: true });
+    audioEl.addEventListener('error', () => {
+      player.dataset.audioState = 'error';
+    });
+  }
+
   const heights = [];
   for (let i = 0; i < N; i++) {
     const h = (Math.sin(i / 4) * 0.35 + Math.sin(i / 9 + 1.5) * 0.25 + Math.random() * 0.4 + 0.25);
@@ -57,17 +71,10 @@ document.querySelectorAll('[data-player]').forEach(player => {
   }
   const bars = wavesEl.querySelectorAll('.w');
 
-  const durEl = player.querySelector('.meta-row span:last-child');
-  const durParts = durEl ? durEl.textContent.split(':') : ['4', '32'];
-  const fallbackTotal = parseInt(durParts[0]) * 60 + parseInt(durParts[1]);
-
-  let playing = false;
   let progress = 0;
-  let lastT = 0;
 
   function getTotal() {
-    if (audioEl && !isNaN(audioEl.duration) && audioEl.duration > 0) return audioEl.duration;
-    return fallbackTotal;
+    return (audioEl && !isNaN(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : 0;
   }
 
   function render() {
@@ -87,46 +94,44 @@ document.querySelectorAll('[data-player]').forEach(player => {
         render();
       }
     });
+    // The audio element's own play/pause/ended events are the single
+    // source of truth for the button/waveform UI state, whether playback
+    // was started/stopped from this button or paused elsewhere (e.g.
+    // another player starting and pausing this one).
+    audioEl.addEventListener('play', () => {
+      btn.classList.add('playing');
+      player.classList.add('playing');
+    });
+    audioEl.addEventListener('pause', () => {
+      btn.classList.remove('playing');
+      player.classList.remove('playing');
+    });
     audioEl.addEventListener('ended', () => {
-      playing = false;
       btn.classList.remove('playing');
       player.classList.remove('playing');
     });
   }
 
-  function tick(t) {
-    if (!playing || audioEl) return;
-    const total = getTotal();
-    const dt = lastT ? (t - lastT) / 1000 : 0;
-    lastT = t;
-    progress = Math.min(1, progress + dt / total);
-    render();
-    if (progress < 1) requestAnimationFrame(tick);
-    else { playing = false; btn.classList.remove('playing'); player.classList.remove('playing'); }
-  }
-
   btn.addEventListener('click', () => {
-    if (audioEl) {
-      if (audioEl.paused) {
-        audioEl.play();
-        playing = true;
-      } else {
-        audioEl.pause();
-        playing = false;
-      }
+    const state = player.dataset.audioState;
+    if (state === 'none' || state === 'error' || !audioEl) return; // nothing real to play -- no fake animation
+    if (audioEl.paused) {
+      // Pause any other player on the page before starting this one.
+      document.querySelectorAll('[data-audio]').forEach((other) => {
+        if (other !== audioEl && !other.paused) other.pause();
+      });
+      audioEl.play();
     } else {
-      playing = !playing;
-      lastT = 0;
-      if (playing) requestAnimationFrame(tick);
+      audioEl.pause();
     }
-    btn.classList.toggle('playing', playing);
-    player.classList.toggle('playing', playing);
   });
 
   wavesEl.addEventListener('click', (e) => {
+    const state = player.dataset.audioState;
+    if (state === 'none' || state === 'error' || !audioEl) return;
     const r = wavesEl.getBoundingClientRect();
     progress = (e.clientX - r.left) / r.width;
-    if (audioEl && !isNaN(audioEl.duration)) {
+    if (!isNaN(audioEl.duration)) {
       audioEl.currentTime = progress * audioEl.duration;
     }
     render();
