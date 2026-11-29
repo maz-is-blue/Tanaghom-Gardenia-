@@ -1,11 +1,21 @@
 #!/bin/bash
 # Run this ONCE to set up the server for the first time.
 # Usage: bash deploy/setup.sh
+#
+# IMPORTANT one-time manual step this script can't do for you: in cPanel's
+# "Setup Python App", create (or edit) the app with:
+#   - App root:        tanaghom/backend
+#   - App URL:          /   (the domain root -- NOT /admin)
+#   - Startup file:     passenger_wsgi.py
+#   - Application entry point: application
+# This makes Passenger serve the ENTIRE site dynamically from this one Flask
+# app -- public pages AND /admin -- reading content straight from
+# backend/content/*.json on every request, so saving in the dashboard is
+# immediately live with no separate build/publish/copy step.
 
 HOST="xbwywwwcvd@tanaghomgardenia.org"
 REPO="https://github.com/maz-is-blue/Tanaghom-Gardenia-"
 REMOTE_DIR="/home/xbwywwwcvd/tanaghom"
-PUBLIC_HTML="/home/xbwywwwcvd/tanaghomgardenia.org"
 
 ssh "$HOST" bash << EOF
   set -e
@@ -21,16 +31,11 @@ ssh "$HOST" bash << EOF
   backend/venv/bin/pip install --upgrade pip
   backend/venv/bin/pip install -r backend/requirements.txt
 
-  echo "--- Building static site ---"
-  backend/venv/bin/python backend/build.py --domain
-
-  echo "--- Copying to $PUBLIC_HTML ---"
-  cp -r dist/* "$PUBLIC_HTML/"
-
   echo "--- Restarting the Passenger app ---"
   mkdir -p "$REMOTE_DIR/backend/tmp"
   touch "$REMOTE_DIR/backend/tmp/restart.txt"
 
   echo ""
-  echo "Setup complete. Visit https://tanaghomgardenia.org"
+  echo "Setup complete (don't forget the cPanel Python App URL step above)."
+  echo "Visit https://tanaghomgardenia.org"
 EOF

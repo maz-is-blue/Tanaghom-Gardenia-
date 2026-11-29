@@ -44,10 +44,6 @@ button,input,textarea,select{font-family:'Inter',sans-serif}
 .main{margin-left:var(--sw);min-height:100vh;display:flex;flex-direction:column}
 .topbar{padding:18px 34px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--black);position:sticky;top:0;z-index:50;gap:20px;flex-wrap:wrap}
 .topbar h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:400}
-.pub-btn{padding:10px 22px;background:var(--gold);color:var(--black);border:none;border-radius:2px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:opacity .2s}
-.pub-btn:hover{opacity:.85}
-.pub-btn.pending{animation:pubPulse 1.6s ease-in-out infinite}
-@keyframes pubPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,208,0,.55)}50%{box-shadow:0 0 0 7px rgba(245,208,0,0)}}
 .content{padding:36px 34px;flex:1}
 
 /* ─ card ─ */
@@ -78,7 +74,6 @@ button,input,textarea,select{font-family:'Inter',sans-serif}
 .flash{padding:13px 18px;border-radius:3px;margin-bottom:18px;font-size:13px}
 .flash.success{background:rgba(39,174,96,.14);border:1px solid rgba(39,174,96,.3);color:#2ecc71}
 .flash.error{background:rgba(192,57,43,.14);border:1px solid rgba(192,57,43,.3);color:#e74c3c}
-.flash.warn{background:rgba(245,208,0,.12);border:1px solid rgba(245,208,0,.35);color:var(--gold)}
 
 /* ─ table ─ */
 .tbl-wrap{overflow-x:auto}
@@ -177,10 +172,6 @@ button,input,textarea,select{font-family:'Inter',sans-serif}
 <div class="main">
   <div class="topbar">
     <h1>{% block page_title %}Dashboard{% endblock %}</h1>
-    <form action="/admin/publish" method="post" style="display:inline">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="pub-btn {% if has_unpublished_changes %}pending{% endif %}">↑ Publish Site</button>
-    </form>
   </div>
   <div class="content">
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -188,12 +179,73 @@ button,input,textarea,select{font-family:'Inter',sans-serif}
         <div class="flash {{ cat }}">{{ msg }}</div>
       {% endfor %}{% endif %}
     {% endwith %}
-    {% if has_unpublished_changes %}
-    <div class="flash warn">⚠️ You have changes saved here that are <strong>not live on the website yet</strong>. Click <strong>↑ Publish Site</strong> above to make them visible to visitors.</div>
-    {% endif %}
     {% block content %}{% endblock %}
   </div>
 </div>
 {% block scripts %}{% endblock %}
+<script>
+(function () {
+  // Every form in the dashboard saves via a background request instead of a
+  // full page navigation: no reload, no scroll reset, and the existing
+  // server-rendered flash message (success/error) swaps in in-place. This
+  // also means Save never fails silently -- a network/server error always
+  // produces a visible error banner instead of nothing happening.
+  function bindForms(root) {
+    root.querySelectorAll('form').forEach(function (form) {
+      if (form.dataset.ajaxBound) return;
+      form.dataset.ajaxBound = '1';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var scrollY = window.scrollY;
+        var submitBtns = form.querySelectorAll('button[type="submit"]');
+        submitBtns.forEach(function (b) { b.disabled = true; });
+        fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+          .then(function (res) { return res.text().then(function (html) { return { res: res, html: html }; }); })
+          .then(function (r) {
+            var curContent = document.querySelector('.content');
+            if (!r.res.ok) {
+              showError('Something went wrong saving this (server error ' + r.res.status + '). Please try again.');
+              return;
+            }
+            var doc = new DOMParser().parseFromString(r.html, 'text/html');
+            var newContent = doc.querySelector('.content');
+            if (newContent && curContent) {
+              curContent.innerHTML = newContent.innerHTML;
+              bindForms(curContent);
+              window.scrollTo(0, scrollY);
+              dirty = false;
+            } else {
+              showError('Saved, but could not refresh this page in place -- reload to confirm.');
+            }
+          })
+          .catch(function () {
+            showError('Network error -- this change may not have been saved. Check your connection and try again.');
+          });
+      });
+    });
+  }
+  function showError(msg) {
+    var curContent = document.querySelector('.content');
+    var div = document.createElement('div');
+    div.className = 'flash error';
+    div.textContent = msg;
+    curContent.insertBefore(div, curContent.firstChild);
+    window.scrollTo(0, 0);
+  }
+
+  // Warn before leaving a page with an edited-but-unsaved form.
+  // dirty is cleared only once a save actually succeeds (see the fetch
+  // success branch above), not merely on submit.
+  var dirty = false;
+  document.addEventListener('input', function (e) {
+    if (e.target.closest('.content form')) dirty = true;
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  bindForms(document);
+})();
+</script>
 </body>
 </html>
