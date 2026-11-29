@@ -501,43 +501,61 @@ def calendar_page():
     return render_template('admin/calendar_page.html', active='calendar',
                            data=load('calendar', {'events': []}))
 
-@admin_bp.route('/calendar/add', methods=['POST'])
+@admin_bp.route('/calendar/save-all', methods=['POST'])
 @login_required
-def calendar_add():
-    data   = load('calendar', {'events': []})
-    events = data.get('events', [])
-    new_id = max((e['id'] for e in events), default=0) + 1
-    events.append({
-        'id': new_id,
-        **{k: request.form.get(k, '') for k in CALENDAR_FIELDS},
-        'visible': request.form.get('visible') == 'on',
-    })
-    data['events'] = events
-    save_content('calendar', data)
-    flash('Event added.', 'success')
-    return redirect(url_for('admin.calendar_page'))
-
-@admin_bp.route('/calendar/edit/<int:eid>', methods=['POST'])
-@login_required
-def calendar_edit(eid):
+def calendar_save_all():
+    import datetime
     data = load('calendar', {'events': []})
-    for e in data.get('events', []):
-        if e['id'] == eid:
-            for k in CALENDAR_FIELDS:
-                e[k] = request.form.get(k, e.get(k, ''))
-            e['visible'] = request.form.get('visible') == 'on'
-            break
-    save_content('calendar', data)
-    flash('Event updated.', 'success')
-    return redirect(url_for('admin.calendar_page'))
 
-@admin_bp.route('/calendar/delete/<int:eid>', methods=['POST'])
-@login_required
-def calendar_delete(eid):
-    data = load('calendar', {'events': []})
-    data['events'] = [e for e in data.get('events', []) if e['id'] != eid]
+    uids         = request.form.getlist('row_uid')
+    existing_ids = request.form.getlist('existing_id')
+    field_lists  = {f: request.form.getlist(f) for f in CALENDAR_FIELDS}
+
+    rows = []
+    errors = {}
+    for i, uid in enumerate(uids):
+        row = {f: field_lists[f][i] for f in CALENDAR_FIELDS}
+        row['existing_id'] = existing_ids[i] if i < len(existing_ids) else ''
+        row['visible'] = request.form.get('visible-' + uid) == 'on'
+        rows.append(row)
+
+        row_errors = []
+        if not row['title_en'].strip() and not row['title_ar'].strip():
+            row_errors.append('Title (English or Arabic) is required.')
+        if not row['date'].strip():
+            row_errors.append('Date is required.')
+        else:
+            try:
+                datetime.datetime.strptime(row['date'].strip(), '%Y-%m-%d')
+            except ValueError:
+                row_errors.append('Date must be in YYYY-MM-DD format.')
+        if row['end_date'].strip():
+            try:
+                datetime.datetime.strptime(row['end_date'].strip(), '%Y-%m-%d')
+            except ValueError:
+                row_errors.append('End date must be in YYYY-MM-DD format.')
+        if row_errors:
+            errors[i] = row_errors
+
+    if errors:
+        flash('Could not save -- fix the highlighted event(s) below and try again. Nothing was changed.', 'error')
+        return render_template('admin/calendar_page.html', active='calendar',
+                               data=data, draft_rows=rows, draft_errors=errors)
+
+    next_id = max((e['id'] for e in data.get('events', [])), default=0) + 1
+    final_events = []
+    for row in rows:
+        existing_id = row.pop('existing_id')
+        if existing_id.strip().isdigit():
+            eid = int(existing_id)
+        else:
+            eid = next_id
+            next_id += 1
+        final_events.append({'id': eid, **row})
+
+    data['events'] = final_events
     save_content('calendar', data)
-    flash('Event deleted.', 'success')
+    flash('{} event(s) saved.'.format(len(final_events)), 'success')
     return redirect(url_for('admin.calendar_page'))
 
 # ── choirs page ──────────────────────────────────────────────────────────────

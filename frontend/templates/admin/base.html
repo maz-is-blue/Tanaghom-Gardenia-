@@ -212,6 +212,18 @@ button,input,textarea,select{font-family:'Inter',sans-serif}
             if (newContent && curContent) {
               curContent.innerHTML = newContent.innerHTML;
               bindForms(curContent);
+              // <script> tags inserted via innerHTML never auto-execute, so
+              // any page-specific inline script living inside .content (e.g.
+              // the calendar page's add/duplicate/remove-row logic) needs to
+              // be recreated to actually run after a swap.
+              curContent.querySelectorAll('script').forEach(function (oldScript) {
+                var newScript = document.createElement('script');
+                Array.prototype.forEach.call(oldScript.attributes, function (attr) {
+                  newScript.setAttribute(attr.name, attr.value);
+                });
+                newScript.textContent = oldScript.textContent;
+                oldScript.parentNode.replaceChild(newScript, oldScript);
+              });
               window.scrollTo(0, scrollY);
               dirty = false;
             } else {
