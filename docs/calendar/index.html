@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendar · Tanaghom Gardenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1793380487" />
+
+<style>
+  .cal-section { padding: 70px 36px 130px; max-width: 1100px; margin: 0 auto; }
+
+  .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .cal-nav-btns { display: flex; align-items: center; gap: 10px; }
+  .cal-nav-btn {
+    width: 38px; height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+    font-size: 16px;
+    color: var(--black);
+  }
+  .cal-nav-btn:hover { background: var(--sage); border-color: var(--sage); color: var(--white); }
+  .cal-today-btn {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--white);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .cal-today-btn:hover { background: var(--black); color: var(--white); }
+  .cal-month-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+  }
+  .cal-month-label.ar { font-family: 'Zain', sans-serif; }
+
+  /* ── desktop grid ── */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  html[dir="rtl"] .cal-grid { direction: rtl; }
+  .cal-dow {
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .cal-cell {
+    min-height: 108px;
+    padding: 8px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .cal-grid .cal-cell:nth-child(7n) { border-right: none; }
+  .cal-cell.outside { background: var(--paper); opacity: 0.55; }
+  .cal-cell.is-today { background: rgba(245,208,0,0.1); }
+  .cal-daynum {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--black);
+  }
+  .cal-cell.is-today .cal-daynum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--black);
+  }
+  .cal-evt {
+    margin-top: 6px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    padding: 3px 6px;
+    border-radius: 3px;
+    background: var(--sage);
+    color: var(--white);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cal-evt.ar { font-family: 'Zain', sans-serif; font-size: 11px; }
+  .cal-evt + .cal-evt { margin-top: 4px; }
+
+  /* ── mobile / tablet list view ── */
+  .cal-list { display: none; }
+  .cal-list-day {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  html[dir="rtl"] .cal-list-day { flex-direction: row-reverse; text-align: right; }
+  .cal-list-date {
+    flex-shrink: 0;
+    width: 52px;
+    text-align: center;
+  }
+  .cal-list-date .num { font-family: 'Playfair Display', serif; font-size: 24px; display: block; }
+  .cal-list-date .dow { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); }
+  .cal-list-day.is-today .num { color: var(--gold); }
+  .cal-list-evt-title { font-size: 14px; font-weight: 600; }
+  .cal-list-evt-title.ar { font-family: 'Zain', sans-serif; }
+  .cal-list-evt-meta { font-size: 11.5px; color: var(--gray); margin-top: 4px; }
+  .cal-list-evt + .cal-list-evt { margin-top: 10px; }
+  .cal-empty { color: var(--gray); font-size: 13px; padding: 10px 0; }
+
+  @media (max-width: 760px) {
+    .cal-grid { display: none; }
+    .cal-list { display: block; }
+  }
+</style>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/Tanaghom-Gardenia-/static/img/favicon-32.png?v=1790645068" />
+<link rel="icon" type="image/png" sizes="16x16" href="/Tanaghom-Gardenia-/static/img/favicon-16.png?v=1790645068" />
+<link rel="apple-touch-icon" sizes="180x180" href="/Tanaghom-Gardenia-/static/img/apple-touch-icon.png?v=1790645068" />
+</head>
+<body data-page="calendar" data-lang="en">
+
+
+
+<!-- ─── NAV ─── -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/Tanaghom-Gardenia-/" class="logo-mark">
+      <img class="logo-full" style="height:64px;width:auto;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/Tanaghom-Gardenia-/" ><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/about/" ><span class="en">About</span><span class="ar">عن الجمعية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/" ><span class="en">Choirs</span><span class="ar">الجوقات</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/" ><span class="en">Gallery</span><span class="ar">المعرض</span></a></li>
+        <li><a href="/music" ><span class="en">Music</span><span class="ar">الموسيقى</span></a></li>
+        <li><a href="/calendar" class="current"><span class="en">Calendar</span><span class="ar">التقويم</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button data-lang="ar">AR</button>
+        <button data-lang="en" class="active">EN</button>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<section class="page-head">
+  
+  <div class="clef clef-badge" style="background-color:rgba(160,160,160,0.10);-webkit-mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="breadcrumb">
+      <span class="en"><a href="/Tanaghom-Gardenia-/">Home</a><span class="sep">/</span><span>Calendar</span></span>
+      <span class="ar"><a href="/Tanaghom-Gardenia-/">الرئيسية</a><span class="sep">/</span><span>التقويم</span></span>
+    </div>
+    <div class="section-eyebrow en">What's On</div>
+    <div class="section-eyebrow ar">المواعيد</div>
+    <h1 class="en">Our <em>Calendar</em></h1>
+    <span class="ar">التقويم</span>
+    <p class="lede en">Rehearsals, concerts, and workshops — see what's coming up.</p>
+    <p class="lede ar" style="font-family: 'Zain', sans-serif;">تمارين وحفلات وورش عمل — تابعوا المواعيد القادمة.</p>
+  </div>
+</section>
+
+<section class="cal-section">
+  <div class="cal-toolbar">
+    <div class="cal-nav-btns">
+      <button class="cal-nav-btn" id="calPrev" aria-label="Previous month">‹</button>
+      <button class="cal-nav-btn" id="calNext" aria-label="Next month">›</button>
+      <button class="cal-today-btn" id="calToday">
+        <span class="en">Today</span><span class="ar">اليوم</span>
+      </button>
+    </div>
+    <div>
+      <span class="cal-month-label en" id="calMonthLabelEn"></span>
+      <span class="cal-month-label ar" id="calMonthLabelAr"></span>
+    </div>
+  </div>
+
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-list" id="calList"></div>
+</section>
+
+<script>
+(function () {
+  const EVENTS = [];
+
+  const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const DOW_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DOW_AR = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  let viewYear  = today.getFullYear();
+  let viewMonth = today.getMonth();
+
+  function parseDate(s) {
+    if (!s) return null;
+    const parts = s.split('-').map(Number);
+    if (parts.length < 3) return null;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function eventsOn(date) {
+    return EVENTS.filter(e => {
+      const start = parseDate(e.date);
+      if (!start) return false;
+      const end = parseDate(e.end_date) || start;
+      return date >= start && date <= end;
+    });
+  }
+
+  const grid = document.getElementById('calGrid');
+  const list = document.getElementById('calList');
+  const labelEn = document.getElementById('calMonthLabelEn');
+  const labelAr = document.getElementById('calMonthLabelAr');
+
+  function render() {
+    labelEn.textContent = MONTHS_EN[viewMonth] + ' ' + viewYear;
+    labelAr.textContent = MONTHS_AR[viewMonth] + ' ' + viewYear;
+
+    renderGrid();
+    renderList();
+  }
+
+  function renderGrid() {
+    grid.innerHTML = '';
+    DOW_EN.forEach((d, i) => {
+      const dow = document.createElement('div');
+      dow.className = 'cal-dow';
+      dow.innerHTML = '<span class="en">' + d + '</span><span class="ar">' + DOW_AR[i] + '</span>';
+      grid.appendChild(dow);
+    });
+
+    const firstOfMonth = new Date(viewYear, viewMonth, 1);
+    const startOffset = firstOfMonth.getDay();
+    const gridStart = new Date(viewYear, viewMonth, 1 - startOffset);
+
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      if (d.getMonth() !== viewMonth) cell.classList.add('outside');
+      if (sameDay(d, today)) cell.classList.add('is-today');
+
+      const num = document.createElement('div');
+      num.className = 'cal-daynum';
+      num.textContent = d.getDate();
+      cell.appendChild(num);
+
+      eventsOn(d).forEach(e => {
+        const en = document.createElement('div');
+        en.className = 'cal-evt en';
+        en.textContent = e.title_en || '';
+        cell.appendChild(en);
+        const ar = document.createElement('div');
+        ar.className = 'cal-evt ar';
+        ar.textContent = e.title_ar || '';
+        cell.appendChild(ar);
+      });
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function renderList() {
+    list.innerHTML = '';
+    const monthEvents = EVENTS
+      .filter(e => {
+        const start = parseDate(e.date);
+        const end = parseDate(e.end_date) || start;
+        if (!start) return false;
+        return start.getFullYear() === viewYear && start.getMonth() === viewMonth
+            || (end && end.getFullYear() === viewYear && end.getMonth() === viewMonth);
+      })
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+    if (!monthEvents.length) {
+      const empty = document.createElement('p');
+      empty.className = 'cal-empty';
+      empty.innerHTML = '<span class="en">No events this month.</span><span class="ar">لا توجد مواعيد هذا الشهر.</span>';
+      list.appendChild(empty);
+      return;
+    }
+
+    monthEvents.forEach(e => {
+      const start = parseDate(e.date);
+      const row = document.createElement('div');
+      row.className = 'cal-list-day';
+      if (start && sameDay(start, today)) row.classList.add('is-today');
+
+      const dateCol = document.createElement('div');
+      dateCol.className = 'cal-list-date';
+      dateCol.innerHTML = '<span class="num">' + (start ? start.getDate() : '') + '</span>' +
+        '<span class="dow en">' + (start ? DOW_EN[start.getDay()] : '') + '</span>' +
+        '<span class="dow ar">' + (start ? DOW_AR[start.getDay()] : '') + '</span>';
+      row.appendChild(dateCol);
+
+      const body = document.createElement('div');
+      let metaBits_en = [], metaBits_ar = [];
+      if (e.time) { metaBits_en.push(e.time); metaBits_ar.push(e.time); }
+      if (e.location_en) metaBits_en.push(e.location_en);
+      if (e.location_ar) metaBits_ar.push(e.location_ar);
+      body.innerHTML =
+        '<div class="cal-list-evt-title en">' + (e.title_en || '') + '</div>' +
+        '<div class="cal-list-evt-title ar">' + (e.title_ar || '') + '</div>' +
+        (metaBits_en.length ? '<div class="cal-list-evt-meta en">' + metaBits_en.join(' · ') + '</div>' : '') +
+        (metaBits_ar.length ? '<div class="cal-list-evt-meta ar">' + metaBits_ar.join(' · ') + '</div>' : '') +
+        (e.description_en ? '<div class="cal-list-evt-meta en">' + e.description_en + '</div>' : '') +
+        (e.description_ar ? '<div class="cal-list-evt-meta ar">' + e.description_ar + '</div>' : '') +
+        (e.link ? '<div style="margin-top:6px"><a class="text-link en" href="' + e.link + '" target="_blank" rel="noopener">More info →</a><a class="text-link ar" href="' + e.link + '" target="_blank" rel="noopener" style="font-family:\'Zain\',sans-serif;">المزيد ←</a></div>' : '');
+      row.appendChild(body);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('calPrev').addEventListener('click', () => {
+    viewMonth--;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    render();
+  });
+  document.getElementById('calNext').addEventListener('click', () => {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    render();
+  });
+  document.getElementById('calToday').addEventListener('click', () => {
+    viewYear = today.getFullYear();
+    viewMonth = today.getMonth();
+    render();
+  });
+
+  render();
+})();
+</script>
+
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="footer-marquee-track">
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="logo-full footer-logo" style="height:64px;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+      <p class="en">A non-profit cultural and civic association, founded in Damascus in 2016.</p>
+      <p class="ar">جمعية ثقافية ومدنية غير ربحية، تأسست في دمشق عام 2016.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Explore</h4>
+      <h4 class="ar">استكشف</h4>
+      <ul class="en">
+        <li><a href="/Tanaghom-Gardenia-/about/">About</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">Our Choirs</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">Gallery</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">Events</a></li>
+      </ul>
+      <ul class="ar">
+        <li><a href="/Tanaghom-Gardenia-/about/">عن الجمعية</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">جوقاتنا</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">المعرض</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">الفعاليات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Contact</h4>
+      <h4 class="ar">تواصل معنا</h4>
+      <p class="en">
+        PLACEHOLDER — pending correct address from client<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+      <p class="ar">
+        نص تجريبي — بانتظار العنوان الصحيح من العميل<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Follow</h4>
+      <h4 class="ar">تابعونا</h4>
+      <p class="en">Concerts, rehearsals, and behind-the-scenes — every week.</p>
+      <p class="ar">حفلات وبروفات وكواليس — كل أسبوع.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.3-1.5 1.6-1.5H17V4.3C16.7 4.2 15.7 4 14.6 4 12.4 4 11 5.3 11 7.7v2.8H8.5v3H11V21h2.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <span class="en">© 2026 Tanaghom Gardenia · All rights reserved</span>
+    <span class="ar">© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1785895718"></script>
+
+</body>
+</html>

@@ -4,11 +4,17 @@
   "logo": "",
   "contact_email": "info@tanaghomgardenia.org",
   "press_email": "press@tanaghomgardenia.org",
-  "address_en": "Rehearsal Hall · Achrafieh, Beirut, Lebanon",
-  "address_ar": "قاعة البروفات · الأشرفية، بيروت، لبنان",
+  "address_en": "PLACEHOLDER — pending correct address from client",
+  "address_ar": "نص تجريبي — بانتظار العنوان الصحيح من العميل",
+  "footer_city_en": "PLACEHOLDER — pending correct city from client",
+  "footer_city_ar": "نص تجريبي — بانتظار المدينة الصحيحة من العميل",
   "social_instagram": "#",
   "social_facebook": "#",
   "social_youtube": "#",
   "footer_tagline_en": "A non-profit cultural and civic association, founded in Damascus in 2016.",
-  "footer_tagline_ar": "جمعية ثقافية ومدنية غير ربحية، تأسست في دمشق عام 2016."
+  "footer_tagline_ar": "جمعية ثقافية ومدنية غير ربحية، تأسست في دمشق عام 2016.",
+  "footer_follow_text_en": "Concerts, rehearsals, and behind-the-scenes — every week.",
+  "footer_follow_text_ar": "حفلات وبروفات وكواليس — كل أسبوع.",
+  "copyright_en": "© 2026 Tanaghom Gardenia · All rights reserved",
+  "copyright_ar": "© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة"
 }

@@ -837,8 +837,11 @@ def settings_save():
     data = load('settings', {})
     for k in ('site_name_en', 'site_name_ar',
               'contact_email', 'press_email', 'address_en', 'address_ar',
+              'footer_city_en', 'footer_city_ar',
               'social_instagram', 'social_facebook', 'social_youtube',
-              'footer_tagline_en', 'footer_tagline_ar'):
+              'footer_tagline_en', 'footer_tagline_ar',
+              'footer_follow_text_en', 'footer_follow_text_ar',
+              'copyright_en', 'copyright_ar'):
         data[k] = request.form.get(k, data.get(k, ''))
 
     f = request.files.get('logo')

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1790645396" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1793380487" />
 
 <style>
   /* ─── mission block ─── */
@@ -52,15 +52,6 @@
     color: #2a2a2a;
     margin: 0 0 22px;
   }
-  .mission-body p:first-child::first-letter {
-    font-family: 'Playfair Display', serif;
-    font-size: 80px;
-    float: left;
-    line-height: 0.85;
-    margin: 8px 14px 0 0;
-    color: var(--gold);
-    font-weight: 600;
-  }
   .mission-body .ar-pull {
     direction: rtl;
     margin: 32px 0 0;
@@ -86,16 +77,22 @@
     margin: 0 auto 70px;
     text-align: center;
   }
+  /* Flex + wrap + center so any item count (not just multiples of 3)
+     lays out cleanly -- a trailing partial row is centered instead of
+     leaving unfilled grid cells/broken-looking gaps on the right. */
   .values-grid {
     max-width: 1180px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
-    background: var(--line);
   }
   .value-card {
     background: var(--white);
+    border: 1px solid var(--line);
+    flex: 1 1 320px;
+    max-width: 380px;
     padding: 50px 32px;
     transition: background 0.5s var(--ease), color 0.5s var(--ease);
     position: relative;
@@ -137,10 +134,10 @@
   .value-card:hover p { color: rgba(255,255,255,0.78); }
   .value-card:hover h3 .ar { color: var(--gold); }
   @media (max-width: 900px) {
-    .values-grid { grid-template-columns: 1fr 1fr; }
+    .value-card { flex-basis: calc(50% - 4px); max-width: calc(50% - 4px); }
   }
   @media (max-width: 560px) {
-    .values-grid { grid-template-columns: 1fr; }
+    .value-card { flex-basis: 100%; max-width: 100%; }
   }
 
   /* ─── timeline ─── */
@@ -405,6 +402,8 @@
         <li><a href="/Tanaghom-Gardenia-/about/" class="current"><span class="en">About</span><span class="ar">عن الجمعية</span></a></li>
         <li><a href="/Tanaghom-Gardenia-/choirs/" ><span class="en">Choirs</span><span class="ar">الجوقات</span></a></li>
         <li><a href="/Tanaghom-Gardenia-/gallery/" ><span class="en">Gallery</span><span class="ar">المعرض</span></a></li>
+        <li><a href="/music" ><span class="en">Music</span><span class="ar">الموسيقى</span></a></li>
+        <li><a href="/calendar" ><span class="en">Calendar</span><span class="ar">التقويم</span></a></li>
         <li><a href="/Tanaghom-Gardenia-/#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
       </ul>
     </nav>
@@ -457,11 +456,18 @@
       </p>
     </div>
     <div class="mission-body">
+      
       <p class="en">
         Tanaghom Gardenia began as Gardenia Women Choir, founded in Damascus in 2016 in the midst of the Syrian conflict, as a response to the growing silencing of women's voices. The founders — artists, musicians, and human rights advocates — believed that choral singing could become a peaceful, inclusive form of resistance and healing.
       </p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">
+        بدأت تناغم غاردينيا كجوقة غاردينيا النسائية، التي تأسست في دمشق عام 2016 في خضم الصراع السوري، استجابةً للتهميش المتزايد لأصوات النساء. آمن المؤسسون — من فنانين وموسيقيين ومدافعين عن حقوق الإنسان — بأن الغناء الجماعي يمكن أن يصبح شكلاً سلمياً وشاملاً من أشكال المقاومة والتعافي.
+      </p>
       <p class="en">
         We use collective singing and artistic collaboration as tools for dialogue, advocacy, and women's empowerment. Our strategy integrates three pillars: artistic creation that amplifies women's voices and shared values; cultural participation that builds community connection and social cohesion; and civic engagement through partnerships and public dialogue around justice, equality, and freedom of expression.
+      </p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">
+        نستخدم الغناء الجماعي والتعاون الفني كأدوات للحوار والمناصرة وتمكين المرأة. تدمج استراتيجيتنا ثلاثة محاور: الإبداع الفني الذي يعزز أصوات النساء والقيم المشتركة؛ والمشاركة الثقافية التي تبني الروابط المجتمعية والتماسك الاجتماعي؛ والمشاركة المدنية من خلال الشراكات والحوار العام حول العدالة والمساواة وحرية التعبير.
       </p>
       <div class="ar-pull ar">
         مهمّتنا ربط الفن بالمواطنة وحقوق الإنسان، إيماناً بأن الثقافة قادرة على إعادة بناء الثقة والتضامن في المجتمعات ما بعد النزاع. نستخدم الغناء الجماعي والتعاون الفني أدواتٍ للحوار والمناصرة وتمكين المرأة.
@@ -500,6 +506,93 @@
   </div>
 </section>
 
+<!-- ─── STRATEGIC GOALS ─── -->
+<section class="values reveal">
+  
+  
+  <div class="values-head">
+    <div class="section-eyebrow en" style="margin: 0 auto;">Where We're Headed</div>
+    <div class="section-eyebrow ar" style="margin: 0 auto;">إلى أين نتجه</div>
+    <h2 class="section-title"><span class="en">Strategic Goals</span><span class="ar">الأهداف الاستراتيجية</span></h2>
+  </div>
+
+  <div class="values-grid">
+    
+    <div class="value-card">
+      <div class="v-num">01</div>
+      <h3><span class="en">PLACEHOLDER — Strategic Goal 1</span><span class="ar">نص تجريبي — هدف استراتيجي 1</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">02</div>
+      <h3><span class="en">PLACEHOLDER — Strategic Goal 2</span><span class="ar">نص تجريبي — هدف استراتيجي 2</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">03</div>
+      <h3><span class="en">PLACEHOLDER — Strategic Goal 3</span><span class="ar">نص تجريبي — هدف استراتيجي 3</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">04</div>
+      <h3><span class="en">PLACEHOLDER — Strategic Goal 4</span><span class="ar">نص تجريبي — هدف استراتيجي 4</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">05</div>
+      <h3><span class="en">PLACEHOLDER — Strategic Goal 5</span><span class="ar">نص تجريبي — هدف استراتيجي 5</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+  </div>
+</section>
+
+
+
+<!-- ─── VALUES ─── -->
+<section class="values reveal">
+  <div class="values-head">
+    <div class="section-eyebrow en" style="margin: 0 auto;">What Guides Us</div>
+    <div class="section-eyebrow ar" style="margin: 0 auto;">ما يوجّهنا</div>
+    <h2 class="section-title"><span class="en">Values</span><span class="ar">القيم</span></h2>
+  </div>
+
+  <div class="values-grid">
+    
+    <div class="value-card">
+      <div class="v-num">01</div>
+      <h3><span class="en">PLACEHOLDER — Value 1</span><span class="ar">نص تجريبي — قيمة 1</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">02</div>
+      <h3><span class="en">PLACEHOLDER — Value 2</span><span class="ar">نص تجريبي — قيمة 2</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+    <div class="value-card">
+      <div class="v-num">03</div>
+      <h3><span class="en">PLACEHOLDER — Value 3</span><span class="ar">نص تجريبي — قيمة 3</span></h3>
+      <p class="en">Ask Yara for the real text.</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">يرجى من يارا تزويدنا بالنص الفعلي.</p>
+    </div>
+    
+  </div>
+</section>
+
+
 <!-- ─── STATS BAND ─── -->
 <section class="stats-band">
   <div class="row">
@@ -532,6 +625,9 @@
 </section>
 
 <!-- ─── PARTNERS & RECOGNITION ─── -->
+
+
+
 <section class="leadership reveal">
   <div class="lead-head">
     <div class="section-eyebrow en" style="margin: 0 auto;">Recognition</div>
@@ -542,14 +638,16 @@
   </div>
 
   <div class="lead-grid reveal-stagger">
+    
     <div class="lead-card" style="text-align: center; padding: 48px 32px;">
       <div style="color: var(--gold); margin-bottom: 18px;"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" style="margin:0 auto"><path d="M16 8h16v9c0 5-3.6 9-8 9s-8-4-8-9V8z"/><path d="M16 10h-5.5c0 5.5 2.3 8.5 5.8 9M32 10h5.5c0 5.5-2.3 8.5-5.8 9"/><path d="M24 26v6"/><path d="M18.5 39h11l-1-4h-9l-1 4z"/></svg></div>
       <div class="role en">International Award · 2019</div>
       <div class="role ar" style="font-family: 'Zain', sans-serif;">جائزة دولية · 2019</div>
       <h3 style="margin-top: 12px;"><span class="en">Dubai Choir Award</span><span class="ar">جائزة دبي الكورالية</span></h3>
-      <p class="en" style="margin-top: 10px; font-size: 15px;">Gardenia Women Choir received international recognition at the Dubai International Choir Festival, marking the ensemble's global debut.</p>
+      <p class="en" style="margin-top: 10px; font-size: 15px;">Gardenia Women Choir received international recognition at the Dubai International Choir Festival, marking the ensemble&#39;s global debut.</p>
       <p class="ar" style="margin-top: 10px; font-size: 15px; font-family: 'Zain', sans-serif; direction: rtl;">حصلت جوقة غاردينيا النسائية على اعتراف دولي في مهرجان دبي الكورالي الدولي، مما أطلق انطلاقتها العالمية.</p>
     </div>
+    
     <div class="lead-card" style="text-align: center; padding: 48px 32px;">
       <div style="color: var(--gold); margin-bottom: 18px;"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" style="margin:0 auto"><circle cx="18" cy="24" r="11"/><circle cx="30" cy="24" r="11"/></svg></div>
       <div class="role en">Partner · Since 2019</div>
@@ -558,6 +656,7 @@
       <p class="en" style="margin-top: 10px; font-size: 15px;">The Tanaghom Youth Choir was launched in partnership with UNDP Syria, bringing together 250 young Syrians through music for peacebuilding and social cohesion.</p>
       <p class="ar" style="margin-top: 10px; font-size: 15px; font-family: 'Zain', sans-serif; direction: rtl;">أُطلقت جوقة تناغم الشبابية بشراكة مع برنامج الأمم المتحدة الإنمائي في سوريا، جامعةً 250 شاباً سورياً عبر الموسيقى لبناء السلام والتماسك الاجتماعي.</p>
     </div>
+    
     <div class="lead-card" style="text-align: center; padding: 48px 32px;">
       <div style="color: var(--gold); margin-bottom: 18px;"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" style="margin:0 auto"><circle cx="24" cy="10" r="4"/><circle cx="10" cy="34" r="4"/><circle cx="38" cy="34" r="4"/><path d="M24 14 L11 30 M24 14 L37 30 M14 34 L34 34"/></svg></div>
       <div class="role en">Community · Since 2016</div>
@@ -566,6 +665,7 @@
       <p class="en" style="margin-top: 10px; font-size: 15px;">A growing network of artists, musicians, educators, and advocates across Syria and the diaspora — united by the conviction that art is a human right.</p>
       <p class="ar" style="margin-top: 10px; font-size: 15px; font-family: 'Zain', sans-serif; direction: rtl;">شبكة متنامية من الفنانين والموسيقيين والمعلمين والمناصرين في سوريا والمهجر، يجمعهم الإيمان بأن الفن حق للجميع.</p>
     </div>
+    
   </div>
 </section>
 
@@ -585,10 +685,11 @@
 
 <!-- ─── FOOTER ─── -->
 <footer class="site-footer">
+  
   <div class="footer-marquee" aria-hidden="true">
     <div class="footer-marquee-track">
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>Beirut</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>Beirut</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
     </div>
   </div>
 
@@ -618,12 +719,12 @@
       <h4 class="en">Contact</h4>
       <h4 class="ar">تواصل معنا</h4>
       <p class="en">
-        Rehearsal Hall · Achrafieh, Beirut, Lebanon<br/>
+        PLACEHOLDER — pending correct address from client<br/>
         <br/>
         info@tanaghomgardenia.org
       </p>
       <p class="ar">
-        قاعة البروفات · الأشرفية، بيروت، لبنان<br/>
+        نص تجريبي — بانتظار العنوان الصحيح من العميل<br/>
         <br/>
         info@tanaghomgardenia.org
       </p>

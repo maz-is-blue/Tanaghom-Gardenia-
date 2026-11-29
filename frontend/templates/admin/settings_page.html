@@ -41,11 +41,21 @@
     <div class="frow">
       <div class="fg">
         <label>Address — English</label>
-        <input type="text" name="address_en" value="{{ data.get('address_en','') }}" placeholder="Beirut, Lebanon">
+        <input type="text" name="address_en" value="{{ data.get('address_en','') }}" placeholder="e.g. Rehearsal Hall · Your City, Country">
       </div>
       <div class="fg">
         <label>Address — Arabic</label>
-        <input type="text" name="address_ar" value="{{ data.get('address_ar','') }}" class="ar" placeholder="بيروت، لبنان">
+        <input type="text" name="address_ar" value="{{ data.get('address_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>City (short, shown in the scrolling footer strip) — English</label>
+        <input type="text" name="footer_city_en" value="{{ data.get('footer_city_en','') }}" placeholder="e.g. Damascus">
+      </div>
+      <div class="fg">
+        <label>City — Arabic</label>
+        <input type="text" name="footer_city_ar" value="{{ data.get('footer_city_ar','') }}" class="ar">
       </div>
     </div>
   </div>
@@ -71,15 +81,35 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Footer Tagline <span class="tag">Bilingual</span></div>
+    <div class="card-title">Footer Text <span class="tag">Bilingual</span></div>
     <div class="frow">
       <div class="fg">
-        <label>Tagline — English</label>
+        <label>Tagline (under the logo) — English</label>
         <input type="text" name="footer_tagline_en" value="{{ data.get('footer_tagline_en','') }}" placeholder="Singing youth into harmony">
       </div>
       <div class="fg">
         <label>Tagline — Arabic</label>
         <input type="text" name="footer_tagline_ar" value="{{ data.get('footer_tagline_ar','') }}" class="ar" placeholder="نُغنّي الشباب نحو الانسجام">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>"Follow" column text — English</label>
+        <input type="text" name="footer_follow_text_en" value="{{ data.get('footer_follow_text_en','') }}">
+      </div>
+      <div class="fg">
+        <label>"Follow" column text — Arabic</label>
+        <input type="text" name="footer_follow_text_ar" value="{{ data.get('footer_follow_text_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Copyright line — English</label>
+        <input type="text" name="copyright_en" value="{{ data.get('copyright_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Copyright line — Arabic</label>
+        <input type="text" name="copyright_ar" value="{{ data.get('copyright_ar','') }}" class="ar">
       </div>
     </div>
   </div>

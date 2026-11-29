@@ -50,10 +50,11 @@
 
 <!-- ─── FOOTER ─── -->
 <footer class="site-footer">
+  {% set footer_city_en = content.settings.get('footer_city_en', '') %}
   <div class="footer-marquee" aria-hidden="true">
     <div class="footer-marquee-track">
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>Beirut</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>Beirut</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>{{ footer_city_en }}</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>{{ footer_city_en }}</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
     </div>
   </div>
 
@@ -96,8 +97,8 @@
     <div class="footer-col">
       <h4 class="en">Follow</h4>
       <h4 class="ar">تابعونا</h4>
-      <p class="en">Concerts, rehearsals, and behind-the-scenes — every week.</p>
-      <p class="ar">حفلات وبروفات وكواليس — كل أسبوع.</p>
+      <p class="en">{{ content.settings.get('footer_follow_text_en', 'Concerts, rehearsals, and behind-the-scenes — every week.') }}</p>
+      <p class="ar">{{ content.settings.get('footer_follow_text_ar', 'حفلات وبروفات وكواليس — كل أسبوع.') }}</p>
       <div class="socials">
         <a href="{{ content.settings.get('social_instagram', '#') }}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
         <a href="{{ content.settings.get('social_facebook', '#') }}" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.3-1.5 1.6-1.5H17V4.3C16.7 4.2 15.7 4 14.6 4 12.4 4 11 5.3 11 7.7v2.8H8.5v3H11V21h2.5z"/></svg></a>
@@ -107,8 +108,8 @@
   </div>
 
   <div class="copyright">
-    <span class="en">© 2026 Tanaghom Gardenia · All rights reserved</span>
-    <span class="ar">© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة</span>
+    <span class="en">{{ content.settings.get('copyright_en', '© 2026 Tanaghom Gardenia · All rights reserved') }}</span>
+    <span class="ar">{{ content.settings.get('copyright_ar', '© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة') }}</span>
   </div>
 </footer>
 

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music · Tanaghom Gardenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1793380487" />
+
+<style>
+  .music-section { padding: 70px 36px 40px; max-width: 1280px; margin: 0 auto; }
+  .music-section:last-of-type { padding-bottom: 130px; }
+  .music-group-title { margin-bottom: 36px; }
+  .music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 26px;
+  }
+  .music-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .music-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .music-cover {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .music-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .music-cover-placeholder { font-size: 46px; color: var(--sage); opacity: 0.6; }
+  .music-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(17,33,21,0.75);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .music-info { padding: 20px 20px 22px; }
+  .music-info h3 { font-size: 19px; line-height: 1.3; }
+  .music-info h3.ar { margin-top: 4px; font-size: 17px; }
+  .music-info p { margin-top: 8px; font-size: 12.5px; color: var(--gray); line-height: 1.5; }
+  .music-info .text-link { margin-top: 14px; font-size: 11px; }
+  .music-empty { color: var(--gray); font-size: 14px; padding: 20px 0; }
+</style>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/Tanaghom-Gardenia-/static/img/favicon-32.png?v=1790645068" />
+<link rel="icon" type="image/png" sizes="16x16" href="/Tanaghom-Gardenia-/static/img/favicon-16.png?v=1790645068" />
+<link rel="apple-touch-icon" sizes="180x180" href="/Tanaghom-Gardenia-/static/img/apple-touch-icon.png?v=1790645068" />
+</head>
+<body data-page="music" data-lang="en">
+
+
+
+<!-- ─── NAV ─── -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/Tanaghom-Gardenia-/" class="logo-mark">
+      <img class="logo-full" style="height:64px;width:auto;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/Tanaghom-Gardenia-/" ><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/about/" ><span class="en">About</span><span class="ar">عن الجمعية</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/" ><span class="en">Choirs</span><span class="ar">الجوقات</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/" ><span class="en">Gallery</span><span class="ar">المعرض</span></a></li>
+        <li><a href="/music" class="current"><span class="en">Music</span><span class="ar">الموسيقى</span></a></li>
+        <li><a href="/calendar" ><span class="en">Calendar</span><span class="ar">التقويم</span></a></li>
+        <li><a href="/Tanaghom-Gardenia-/#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button data-lang="ar">AR</button>
+        <button data-lang="en" class="active">EN</button>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ─── PAGE HEAD ─── -->
+<section class="page-head">
+  
+  <div class="clef clef-badge" style="background-color:rgba(160,160,160,0.10);-webkit-mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');mask-image:url('/static/img/brand-badge-motif.png?v=1790645356');" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="breadcrumb">
+      <span class="en"><a href="/Tanaghom-Gardenia-/">Home</a><span class="sep">/</span><span>Music</span></span>
+      <span class="ar"><a href="/Tanaghom-Gardenia-/">الرئيسية</a><span class="sep">/</span><span>الموسيقى</span></span>
+    </div>
+    <div class="section-eyebrow en">Discography</div>
+    <div class="section-eyebrow ar">الأعمال الموسيقية</div>
+    <h1 class="en">Our <em>Music</em></h1>
+    <span class="ar">موسيقانا</span>
+    <p class="lede en">Albums and singles from Gardenia and Tanaghom — voices recorded, voices shared.</p>
+    <p class="lede ar" style="font-family: 'Zain', sans-serif;">ألبومات ومنفردات من غاردينيا وتناغم — أصوات سُجّلت لتُشارَك.</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<section class="music-section">
+  <div class="music-group-title">
+    <div class="section-eyebrow en">Tanaghom</div>
+    <div class="section-eyebrow ar">تناغم</div>
+  </div>
+  <div class="music-grid">
+    
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Album</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">ألبوم</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">Tanaghom</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">تناغم</h3>
+      <p class="en">7-song album · My Voice and Your Voice</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">ألبوم من 7 أغانٍ · صوتي وصوتك</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Single</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">منفردة</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">PLACEHOLDER — Waslat</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — وصلة</h3>
+      <p class="en">PLACEHOLDER: how many Waslat tracks, and their exact titles?</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي: كم عدد أجزاء الوصلة وما عناوينها بالضبط؟</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Single</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">منفردة</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">PLACEHOLDER — Hayya ala al-Salam</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — حي على السلام</h3>
+      <p class="en">PLACEHOLDER: confirm exact Arabic title, cover, link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي</p>
+      
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+
+<section class="music-section">
+  <div class="music-group-title">
+    <div class="section-eyebrow en">Gardenia</div>
+    <div class="section-eyebrow ar">غاردينيا</div>
+  </div>
+  <div class="music-grid">
+    
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Album</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">ألبوم</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">Zaghareed — Syrian Wedding Folk Songs</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">زغاريد سورية</h3>
+      <p class="en">Album · Safeguarding Syrian Heritage · 2017</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">ألبوم · صون التراث السوري · 2017</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Single</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">منفردة</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">When She Looked Out From the Window</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">لما طل من الشباك</h3>
+      <p class="en">PLACEHOLDER: confirm cover art &amp; link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي: يرجى تزويدنا بالغلاف والرابط</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Single</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">منفردة</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">One Thousand and One Nights</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">الليلة الواحدة بعد الألف</h3>
+      <p class="en">PLACEHOLDER: confirm cover art &amp; link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي: يرجى تزويدنا بالغلاف والرابط</p>
+      
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+
+<section class="music-section">
+  <div class="music-group-title">
+    <div class="section-eyebrow en">More</div>
+    <div class="section-eyebrow ar">المزيد</div>
+  </div>
+  <div class="music-grid">
+    
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Album</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">ألبوم</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">PLACEHOLDER — Sahab (Cloud) Locations</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — مواقع السحاب</h3>
+      <p class="en">PLACEHOLDER: confirm artist (Tanaghom/Gardenia), year, cover, link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي: يرجى تأكيد الفنان والسنة والغلاف والرابط</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Album</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">ألبوم</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">PLACEHOLDER — Women Who Loved the Divine</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — العنوان العربي مطلوب</h3>
+      <p class="en">PLACEHOLDER: confirm artist, exact Arabic title, year, cover, link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي</p>
+      
+    </div>
+  </div>
+
+  <div class="music-card">
+    <div class="music-cover">
+      
+        <div class="music-cover-placeholder">♪</div>
+      
+      <span class="music-tag en">Album</span>
+      <span class="music-tag ar" style="font-family:'Zain',sans-serif;">ألبوم</span>
+    </div>
+    <div class="music-info">
+      <h3 class="en">PLACEHOLDER — Syriac</h3>
+      <h3 class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي — السريانية</h3>
+      <p class="en">PLACEHOLDER: confirm artist, exact Arabic title, year, cover, link</p>
+      <p class="ar" style="font-family:'Zain',sans-serif;">نص تجريبي</p>
+      
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="footer-marquee-track">
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>PLACEHOLDER — pending correct city from client</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="logo-full footer-logo" style="height:64px;object-fit:contain" src="/Tanaghom-Gardenia-/static/img/logo-full.svg?v=1789433321" alt="Tanaghom · Gardenia" />
+      <p class="en">A non-profit cultural and civic association, founded in Damascus in 2016.</p>
+      <p class="ar">جمعية ثقافية ومدنية غير ربحية، تأسست في دمشق عام 2016.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Explore</h4>
+      <h4 class="ar">استكشف</h4>
+      <ul class="en">
+        <li><a href="/Tanaghom-Gardenia-/about/">About</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">Our Choirs</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">Gallery</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">Events</a></li>
+      </ul>
+      <ul class="ar">
+        <li><a href="/Tanaghom-Gardenia-/about/">عن الجمعية</a></li>
+        <li><a href="/Tanaghom-Gardenia-/choirs/">جوقاتنا</a></li>
+        <li><a href="/Tanaghom-Gardenia-/gallery/">المعرض</a></li>
+        <li><a href="/Tanaghom-Gardenia-/#events">الفعاليات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Contact</h4>
+      <h4 class="ar">تواصل معنا</h4>
+      <p class="en">
+        PLACEHOLDER — pending correct address from client<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+      <p class="ar">
+        نص تجريبي — بانتظار العنوان الصحيح من العميل<br/>
+        <br/>
+        info@tanaghomgardenia.org
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4 class="en">Follow</h4>
+      <h4 class="ar">تابعونا</h4>
+      <p class="en">Concerts, rehearsals, and behind-the-scenes — every week.</p>
+      <p class="ar">حفلات وبروفات وكواليس — كل أسبوع.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.3-1.5 1.6-1.5H17V4.3C16.7 4.2 15.7 4 14.6 4 12.4 4 11 5.3 11 7.7v2.8H8.5v3H11V21h2.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <span class="en">© 2026 Tanaghom Gardenia · All rights reserved</span>
+    <span class="ar">© ٢٠٢٦ جمعية تناغم غاردينيا · جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1785895718"></script>
+
+</body>
+</html>
