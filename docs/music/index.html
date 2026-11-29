@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1793380487" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1795936923" />
 
 <style>
   .music-section { padding: 70px 36px 40px; max-width: 1280px; margin: 0 auto; }
@@ -59,8 +59,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/Tanaghom-Gardenia-/static/img/favicon-32.png?v=1790645068" />
 <link rel="icon" type="image/png" sizes="16x16" href="/Tanaghom-Gardenia-/static/img/favicon-16.png?v=1790645068" />
 <link rel="apple-touch-icon" sizes="180x180" href="/Tanaghom-Gardenia-/static/img/apple-touch-icon.png?v=1790645068" />
+<script>
+// Runs before paint. On the live site the server already rendered the
+// correct lang/dir from a cookie (see app/__init__.py's inject_lang), so
+// this is a no-op there. It only matters for the static export (build.py),
+// which has no per-visitor request to read a cookie from at build time and
+// always bakes in "en" -- this picks the saved choice back up from
+// localStorage so that export doesn't silently ignore it either.
+(function () {
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'ar' || saved === 'en') {
+      document.documentElement.lang = saved;
+      document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
-<body data-page="music" data-lang="en">
+<body data-page="music">
 
 
 
@@ -83,7 +100,7 @@
     </nav>
     <div class="nav-right">
       <div class="lang-toggle">
-        <button data-lang="ar">AR</button>
+        <button data-lang="ar" class="">AR</button>
         <button data-lang="en" class="active">EN</button>
       </div>
       <div class="hamburger" id="hamburger" aria-label="menu">
@@ -378,7 +395,7 @@
   </div>
 </footer>
 
-<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1785895718"></script>
+<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1795936981"></script>
 
 </body>
 </html>

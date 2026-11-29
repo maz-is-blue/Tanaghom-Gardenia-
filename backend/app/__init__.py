@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask, request
 from flask_wtf import CSRFProtect
 from .config import Config
 
@@ -23,6 +23,20 @@ def create_app(config_object=Config):
     @app.context_processor
     def inject_content():
         return dict(content=load_all())
+
+    @app.context_processor
+    def inject_lang():
+        # Carries the visitor's language choice across page navigations on
+        # the live (dynamically-served) site: the toggle writes a "lang"
+        # cookie, and every subsequent page render reads it here so the
+        # correct language is already in the raw HTML with no flash. (The
+        # static export in build.py has no per-visitor request/cookie to
+        # read at build time; base.html's early inline script covers that
+        # case client-side via localStorage instead.)
+        lang = request.cookies.get('lang', 'en')
+        if lang not in ('en', 'ar'):
+            lang = 'en'
+        return dict(lang=lang, text_dir='rtl' if lang == 'ar' else 'ltr')
 
     @app.template_global('asset_url')
     def asset_url(filename):

@@ -60,14 +60,33 @@
   }
 
   /* ---- language toggle ---- */
+  // Sync the toggle buttons' highlighted state to whatever language is
+  // actually in effect (set server-side via cookie, or by the early
+  // localStorage fallback script for the static export) -- otherwise the
+  // widget could show "EN" highlighted while the page is actually Arabic.
+  (function syncToggleButtons() {
+    const current = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === current);
+    });
+  })();
+
+  // Persists the choice two ways: a cookie the live server reads on every
+  // request (so the next page loads already correct, no flash -- see
+  // app/__init__.py's inject_lang), and localStorage, which base.html's
+  // early inline script reads client-side as a fallback for the static
+  // export build (which has no per-visitor request to read a cookie from).
   document.querySelectorAll('.lang-toggle button').forEach(btn =>
     btn.addEventListener('click', () => {
       btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const lang = btn.dataset.lang;
-      document.body.dataset.lang = lang;
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      try {
+        document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; samesite=lax';
+        localStorage.setItem('lang', lang);
+      } catch (e) {}
     })
   );
 

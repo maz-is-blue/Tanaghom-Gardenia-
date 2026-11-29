@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}" dir="{{ text_dir }}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,8 +12,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset_url('img/favicon-32.png') }}" />
 <link rel="icon" type="image/png" sizes="16x16" href="{{ asset_url('img/favicon-16.png') }}" />
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset_url('img/apple-touch-icon.png') }}" />
+<script>
+// Runs before paint. On the live site the server already rendered the
+// correct lang/dir from a cookie (see app/__init__.py's inject_lang), so
+// this is a no-op there. It only matters for the static export (build.py),
+// which has no per-visitor request to read a cookie from at build time and
+// always bakes in "en" -- this picks the saved choice back up from
+// localStorage so that export doesn't silently ignore it either.
+(function () {
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'ar' || saved === 'en') {
+      document.documentElement.lang = saved;
+      document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
-<body data-page="{{ active }}" data-lang="en">
+<body data-page="{{ active }}">
 
 {% block body_top %}{% endblock %}
 
@@ -36,8 +53,8 @@
     </nav>
     <div class="nav-right">
       <div class="lang-toggle">
-        <button data-lang="ar">AR</button>
-        <button data-lang="en" class="active">EN</button>
+        <button data-lang="ar" class="{{ 'active' if lang == 'ar' }}">AR</button>
+        <button data-lang="en" class="{{ 'active' if lang == 'en' }}">EN</button>
       </div>
       <div class="hamburger" id="hamburger" aria-label="menu">
         <span></span><span></span><span></span>

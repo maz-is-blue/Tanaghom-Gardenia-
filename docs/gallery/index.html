@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1793380487" />
+<link rel="stylesheet" href="/Tanaghom-Gardenia-/static/css/styles.css?v=1795936923" />
 
 <style>
   /* ─── filters ─── */
@@ -348,8 +348,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/Tanaghom-Gardenia-/static/img/favicon-32.png?v=1790645068" />
 <link rel="icon" type="image/png" sizes="16x16" href="/Tanaghom-Gardenia-/static/img/favicon-16.png?v=1790645068" />
 <link rel="apple-touch-icon" sizes="180x180" href="/Tanaghom-Gardenia-/static/img/apple-touch-icon.png?v=1790645068" />
+<script>
+// Runs before paint. On the live site the server already rendered the
+// correct lang/dir from a cookie (see app/__init__.py's inject_lang), so
+// this is a no-op there. It only matters for the static export (build.py),
+// which has no per-visitor request to read a cookie from at build time and
+// always bakes in "en" -- this picks the saved choice back up from
+// localStorage so that export doesn't silently ignore it either.
+(function () {
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'ar' || saved === 'en') {
+      document.documentElement.lang = saved;
+      document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
-<body data-page="gallery" data-lang="en">
+<body data-page="gallery">
 
 
 
@@ -372,7 +389,7 @@
     </nav>
     <div class="nav-right">
       <div class="lang-toggle">
-        <button data-lang="ar">AR</button>
+        <button data-lang="ar" class="">AR</button>
         <button data-lang="en" class="active">EN</button>
       </div>
       <div class="hamburger" id="hamburger" aria-label="menu">
@@ -527,7 +544,7 @@
   </div>
 </footer>
 
-<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1785895718"></script>
+<script src="/Tanaghom-Gardenia-/static/js/app.js?v=1795936981"></script>
 
 <script>
 const moments = [{"date": "May 2025", "dateAr": "\u0645\u0627\u064a\u0648 2025", "ensemble": "gardenia", "id": 1, "image": "", "palette": ["#1D3322", "#9DAF41", "#E4BE43"], "size": "wide", "title": "Songs of the Levant", "titleAr": "\u0623\u063a\u0627\u0646\u064a \u0627\u0644\u0634\u0627\u0645", "type": "concert", "venue": "Al-Madina Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0645\u062f\u064a\u0646\u0629", "year": "2025"}, {"date": "Dec 2024", "dateAr": "\u062f\u064a\u0633\u0645\u0628\u0631 2024", "ensemble": "tanaghom", "id": 2, "image": "", "palette": ["#112115", "#3A2F12", "#E4BE43"], "size": "tall", "title": "Winter Vespers", "titleAr": "\u062a\u0631\u0627\u062a\u064a\u0644 \u0627\u0644\u0634\u062a\u0627\u0621", "type": "concert", "venue": "St. Joseph Church", "venueAr": "\u0643\u0646\u064a\u0633\u0629 \u0645\u0627\u0631 \u064a\u0648\u0633\u0641", "year": "2024"}, {"date": "Mar 2025", "dateAr": "\u0645\u0627\u0631\u0633 2025", "ensemble": "gardenia", "id": 3, "image": "", "palette": ["#3D4A2A", "#D3DB9A", "#FFFFFF"], "size": "square", "title": "Open Rehearsal", "titleAr": "\u0628\u0631\u0648\u0641\u0629 \u0645\u0641\u062a\u0648\u062d\u0629", "type": "rehearsal", "venue": "Rehearsal Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0628\u0631\u0648\u0641\u0627\u062a", "year": "2025"}, {"date": "Oct 2024", "dateAr": "\u0623\u0643\u062a\u0648\u0628\u0631 2024", "ensemble": "tanaghom", "id": 4, "image": "", "palette": ["#112115", "#E4BE43", "#9DAF41"], "size": "normal", "title": "Three Adonis Poems", "titleAr": "\u062b\u0644\u0627\u062b \u0642\u0635\u0627\u0626\u062f \u0644\u0623\u062f\u0648\u0646\u064a\u0633", "type": "concert", "venue": "Sursock Museum", "venueAr": "\u0645\u062a\u062d\u0641 \u0633\u0631\u0633\u0642", "year": "2024"}, {"date": "Jun 2024", "dateAr": "\u064a\u0648\u0646\u064a\u0648 2024", "ensemble": "gardenia", "id": 5, "image": "", "palette": ["#9DAF41", "#1D3322", "#FFFFFF"], "size": "wide", "title": "Garden Recital", "titleAr": "\u062d\u0641\u0644\u0629 \u0641\u064a \u0627\u0644\u062d\u062f\u064a\u0642\u0629", "type": "concert", "venue": "Beit Mery", "venueAr": "\u0628\u064a\u062a \u0645\u0631\u064a", "year": "2024"}, {"date": "Apr 2025", "dateAr": "\u0623\u0628\u0631\u064a\u0644 2025", "ensemble": "gardenia", "id": 6, "image": "", "palette": ["#E4BE43", "#112115", "#D3DB9A"], "size": "normal", "title": "Schools Programme", "titleAr": "\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0645\u062f\u0627\u0631\u0633", "type": "rehearsal", "venue": "Rehearsal Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0628\u0631\u0648\u0641\u0627\u062a", "year": "2025"}, {"date": "Nov 2023", "dateAr": "\u0646\u0648\u0641\u0645\u0628\u0631 2023", "ensemble": "tanaghom", "id": 7, "image": "", "palette": ["#112115", "#3D4A2A", "#E4BE43"], "size": "normal", "title": "Maronite Sacred Hymns", "titleAr": "\u0627\u0644\u062a\u0631\u0627\u0646\u064a\u0645 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629 \u0627\u0644\u0645\u0642\u062f\u0633\u0629", "type": "concert", "venue": "Bkerk\u00e9", "venueAr": "\u0628\u0643\u0631\u0643\u064a", "year": "2023"}, {"date": "Feb 2025", "dateAr": "\u0641\u0628\u0631\u0627\u064a\u0631 2025", "ensemble": "gardenia", "id": 8, "image": "", "palette": ["#D3DB9A", "#E4BE43", "#112115"], "size": "square", "title": "Sectional \u00b7 Sopranos", "titleAr": "\u062a\u0642\u0633\u064a\u0645 \u00b7 \u0627\u0644\u0633\u0648\u0628\u0631\u0627\u0646\u0648", "type": "rehearsal", "venue": "Rehearsal Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0628\u0631\u0648\u0641\u0627\u062a", "year": "2025"}, {"date": "Sep 2024", "dateAr": "\u0633\u0628\u062a\u0645\u0628\u0631 2024", "ensemble": "gardenia", "id": 9, "image": "", "palette": ["#1D3322", "#112115", "#E4BE43"], "size": "tall", "title": "Layla Saade Premiere", "titleAr": "\u0623\u0648\u0644 \u0639\u0631\u0636 \u0644\u0644\u064a\u0644\u0649 \u0633\u0639\u0627\u062f\u0629", "type": "concert", "venue": "Al-Madina Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0645\u062f\u064a\u0646\u0629", "year": "2024"}, {"date": "Jan 2024", "dateAr": "\u064a\u0646\u0627\u064a\u0631 2024", "ensemble": "tanaghom", "id": 10, "image": "", "palette": ["#3A2F12", "#112115", "#D3DB9A"], "size": "normal", "title": "Tuning the Hall", "titleAr": "\u0636\u0628\u0637 \u0627\u0644\u0642\u0627\u0639\u0629", "type": "rehearsal", "venue": "Rehearsal Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0628\u0631\u0648\u0641\u0627\u062a", "year": "2024"}, {"date": "Aug 2023", "dateAr": "\u0623\u063a\u0633\u0637\u0633 2023", "ensemble": "gardenia", "id": 11, "image": "", "palette": ["#3D4A2A", "#D3DB9A", "#FFFFFF"], "size": "wide", "title": "Songs for a Difficult Year", "titleAr": "\u0623\u063a\u0627\u0646\u064d \u0644\u0639\u0627\u0645 \u0639\u0633\u064a\u0631", "type": "concert", "venue": "Private Garden", "venueAr": "\u062d\u062f\u064a\u0642\u0629 \u062e\u0627\u0635\u0629", "year": "2023"}, {"date": "Mar 2024", "dateAr": "\u0645\u0627\u0631\u0633 2024", "ensemble": "tanaghom", "id": 12, "image": "", "palette": ["#112115", "#3A2F12", "#E4BE43"], "size": "normal", "title": "Wahdaki \u00b7 \u0648\u062d\u062f\u0643\u0650", "titleAr": "\u0648\u062d\u062f\u0643\u0650", "type": "concert", "venue": "Sursock Museum", "venueAr": "\u0645\u062a\u062d\u0641 \u0633\u0631\u0633\u0642", "year": "2024"}, {"date": "Sep 2023", "dateAr": "\u0633\u0628\u062a\u0645\u0628\u0631 2023", "ensemble": "tanaghom", "id": 13, "image": "", "palette": ["#112115", "#D3DB9A", "#E4BE43"], "size": "square", "title": "Section Read-Through", "titleAr": "\u0642\u0631\u0627\u0621\u0629 \u0645\u0642\u0627\u0637\u0639", "type": "rehearsal", "venue": "Rehearsal Hall", "venueAr": "\u0642\u0627\u0639\u0629 \u0627\u0644\u0628\u0631\u0648\u0641\u0627\u062a", "year": "2023"}, {"date": "Apr 2024", "dateAr": "\u0623\u0628\u0631\u064a\u0644 2024", "ensemble": "gardenia", "id": 14, "image": "", "palette": ["#1D3322", "#112115", "#FFFFFF"], "size": "normal", "title": "Bruckner \u00b7 Os justi", "titleAr": "\u0628\u0631\u0648\u0643\u0646\u0631 \u00b7 Os justi", "type": "concert", "venue": "St. Joseph Church", "venueAr": "\u0643\u0646\u064a\u0633\u0629 \u0645\u0627\u0631 \u064a\u0648\u0633\u0641", "year": "2024"}];
