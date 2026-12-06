@@ -117,6 +117,52 @@
   </form>
 </div>
 
+{% set pillars = data.get('pillars', {}) %}
+{% set pillar_items = pillars.get('items', []) %}
+<div class="card">
+  <div class="card-title">Our Areas of Work <span class="tag">Exactly 3 items</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">The "Our Areas of Work" section on the About page. Edit the heading and all 3 pillars below, then save.</p>
+  <form method="POST" action="/admin/about/save-pillars">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="frow">
+      <div class="fg">
+        <label>Section heading — English</label>
+        <input type="text" name="heading_en" value="{{ pillars.get('heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Section heading — Arabic</label>
+        <input type="text" name="heading_ar" value="{{ pillars.get('heading_ar','') }}" class="ar">
+      </div>
+    </div>
+    {% for p in pillar_items %}
+    <div style="background:var(--surf2);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:14px">
+      <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Pillar {{ loop.index }}</div>
+      <div class="frow">
+        <div class="fg">
+          <label>Title — English</label>
+          <input type="text" name="pillar_title_en" value="{{ p.get('title_en','') }}">
+        </div>
+        <div class="fg">
+          <label>Title — Arabic</label>
+          <input type="text" name="pillar_title_ar" value="{{ p.get('title_ar','') }}" class="ar">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Text — English</label>
+          <textarea name="pillar_text_en">{{ p.get('text_en','') }}</textarea>
+        </div>
+        <div class="fg">
+          <label>Text — Arabic</label>
+          <textarea name="pillar_text_ar" class="ar">{{ p.get('text_ar','') }}</textarea>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-gold">Save Pillars</button>
+  </form>
+</div>
+
 {% set strategic = goals.get('strategic', []) %}
 <div class="card">
   <div class="card-title">Strategic Goals <span class="tag">Exactly 5 items</span></div>

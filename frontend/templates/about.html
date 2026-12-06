@@ -434,33 +434,25 @@
   </div>
 </section>
 
-<!-- ─── VALUES ─── -->
+<!-- ─── PILLARS / AREAS OF WORK ─── -->
+{% set pillars = content.about.get('pillars', {}) %}
+{% set pillar_items = pillars.get('items', []) %}
 <section class="values reveal">
   <div class="values-head">
     <div class="section-eyebrow en" style="margin: 0 auto;">What We Believe</div>
     <div class="section-eyebrow ar" style="margin: 0 auto;">ما نؤمن به</div>
-    <h2 class="section-title"><span class="en">Three pillars of our work</span><span class="ar">ثلاثة أركان عملنا</span></h2>
+    <h2 class="section-title"><span class="en">{{ pillars.get('heading_en', 'Our Areas of Work') }}</span><span class="ar">{{ pillars.get('heading_ar', 'مجالات عملنا') }}</span></h2>
   </div>
 
   <div class="values-grid">
+    {% for p in pillar_items %}
     <div class="value-card">
-      <div class="v-num">01</div>
-      <h3><span class="en">Artistic Creation</span><span class="ar">الإبداع الفني</span></h3>
-      <p class="en">Amplifying women's voices and shared values through professional choral performance, original compositions, and traditional Syrian repertoire.</p>
-      <p class="ar" style="font-family: 'Zain', sans-serif;">تضخيم أصوات المرأة والقيم المشتركة من خلال الأداء الكورالي الاحترافي والتأليف الأصيل والموروث السوري.</p>
+      <div class="v-num">{{ '%02d' | format(loop.index) }}</div>
+      <h3><span class="en">{{ p.get('title_en', '') }}</span><span class="ar">{{ p.get('title_ar', '') }}</span></h3>
+      <p class="en">{{ p.get('text_en', '') }}</p>
+      <p class="ar" style="font-family: 'Zain', sans-serif;">{{ p.get('text_ar', '') }}</p>
     </div>
-    <div class="value-card">
-      <div class="v-num">02</div>
-      <h3><span class="en">Cultural Participation</span><span class="ar">المشاركة الثقافية</span></h3>
-      <p class="en">Building community connection and social cohesion through workshops, concerts, and collaborative projects that bring Syrians together across all backgrounds.</p>
-      <p class="ar" style="font-family: 'Zain', sans-serif;">بناء الترابط المجتمعي والتماسك الاجتماعي من خلال ورش العمل والحفلات والمشاريع التشاركية التي تجمع السوريين من كل الخلفيات.</p>
-    </div>
-    <div class="value-card">
-      <div class="v-num">03</div>
-      <h3><span class="en">Civic Engagement</span><span class="ar">المشاركة المدنية</span></h3>
-      <p class="en">Partnerships and public dialogue around justice, equality, and freedom of expression — because art is a tool for advocacy as much as beauty.</p>
-      <p class="ar" style="font-family: 'Zain', sans-serif;">شراكات وحوار عام حول العدالة والمساواة وحرية التعبير — لأن الفن أداة مناصرة بقدر ما هو جمال.</p>
-    </div>
+    {% endfor %}
   </div>
 </section>
 
@@ -471,7 +463,7 @@
   <div class="values-head">
     <div class="section-eyebrow en" style="margin: 0 auto;">Where We're Headed</div>
     <div class="section-eyebrow ar" style="margin: 0 auto;">إلى أين نتجه</div>
-    <h2 class="section-title"><span class="en">Strategic Goals</span><span class="ar">الأهداف الاستراتيجية</span></h2>
+    <h2 class="section-title"><span class="en">Our Goals</span><span class="ar">أهدافنا</span></h2>
   </div>
 
   <div class="values-grid">
@@ -493,7 +485,7 @@
   <div class="values-head">
     <div class="section-eyebrow en" style="margin: 0 auto;">What Guides Us</div>
     <div class="section-eyebrow ar" style="margin: 0 auto;">ما يوجّهنا</div>
-    <h2 class="section-title"><span class="en">Values</span><span class="ar">القيم</span></h2>
+    <h2 class="section-title"><span class="en">Our Values</span><span class="ar">قيمنا</span></h2>
   </div>
 
   <div class="values-grid">
@@ -534,7 +526,7 @@
   <div class="lead-head">
     <div class="section-eyebrow en" style="margin: 0 auto;">Recognition</div>
     <div class="section-eyebrow ar" style="margin: 0 auto;">تقدير وشراكات</div>
-    <h2 class="section-title"><span class="en">Partners &amp; Awards</span><span class="ar">الشركاء والجوائز</span></h2>
+    <h2 class="section-title"><span class="en">Partners &amp; Supporters</span><span class="ar">شركاؤنا والجهات الداعمة</span></h2>
     <p class="en" style="margin-top: 18px; color: var(--gray);">{{ partners.get('intro_en', 'Our work has been recognized internationally and supported by leading organizations committed to peacebuilding and cultural development.') }}</p>
     <p class="ar" style="margin-top: 18px; color: var(--gray); font-family: 'Zain', sans-serif;">{{ partners.get('intro_ar', 'حظي عملنا باعتراف دولي ودعم من منظمات رائدة ملتزمة ببناء السلام والتنمية الثقافية.') }}</p>
   </div>

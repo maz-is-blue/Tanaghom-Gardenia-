@@ -267,6 +267,28 @@ def save_about_story():
     flash('Our Story saved.', 'success')
     return redirect(url_for('admin.about_page'))
 
+@admin_bp.route('/about/save-pillars', methods=['POST'])
+@login_required
+def save_about_pillars():
+    data = load('about', {})
+    title_en = request.form.getlist('pillar_title_en')
+    title_ar = request.form.getlist('pillar_title_ar')
+    text_en  = request.form.getlist('pillar_text_en')
+    text_ar  = request.form.getlist('pillar_text_ar')
+    items = [
+        {'title_en': title_en[i], 'title_ar': title_ar[i],
+         'text_en': text_en[i], 'text_ar': text_ar[i]}
+        for i in range(len(title_en))
+    ]
+    data['pillars'] = {
+        'heading_en': request.form.get('heading_en', ''),
+        'heading_ar': request.form.get('heading_ar', ''),
+        'items': items,
+    }
+    save_content('about', data)
+    flash('Pillars saved.', 'success')
+    return redirect(url_for('admin.about_page'))
+
 @admin_bp.route('/about/save-goals', methods=['POST'])
 @login_required
 def save_about_goals():

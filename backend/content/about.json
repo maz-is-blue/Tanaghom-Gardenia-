@@ -32,6 +32,30 @@
     "para2_ar": "نستخدم الغناء الجماعي والتعاون الفني كأدوات للحوار والمناصرة وتمكين المرأة. تدمج استراتيجيتنا ثلاثة محاور: الإبداع الفني الذي يعزز أصوات النساء والقيم المشتركة؛ والمشاركة الثقافية التي تبني الروابط المجتمعية والتماسك الاجتماعي؛ والمشاركة المدنية من خلال الشراكات والحوار العام حول العدالة والمساواة وحرية التعبير.",
     "pull_ar": "مهمّتنا ربط الفن بالمواطنة وحقوق الإنسان، إيماناً بأن الثقافة قادرة على إعادة بناء الثقة والتضامن في المجتمعات ما بعد النزاع. نستخدم الغناء الجماعي والتعاون الفني أدواتٍ للحوار والمناصرة وتمكين المرأة."
   },
+  "pillars": {
+    "heading_en": "Our Areas of Work",
+    "heading_ar": "مجالات عملنا",
+    "items": [
+      {
+        "title_en": "Artistic Creation",
+        "title_ar": "الإبداع الفني",
+        "text_en": "Supporting artistic creativity and production, and opening spaces for experimentation and expression.",
+        "text_ar": "دعم الإبداع والإنتاج الفني وفتح مساحات للتجريب والتعبير."
+      },
+      {
+        "title_en": "Cultural Participation",
+        "title_ar": "المشاركة الثقافية",
+        "text_en": "Promoting access to culture and the arts, and providing participation opportunities for all segments of society.",
+        "text_ar": "تعزيز الوصول إلى الثقافة والفنون وإتاحة فرص المشاركة لمختلف فئات المجتمع."
+      },
+      {
+        "title_en": "Civic Engagement",
+        "title_ar": "المشاركة المدنية",
+        "text_en": "Encouraging dialogue and community interaction through art and culture.",
+        "text_ar": "تشجيع الحوار والتفاعل المجتمعي من خلال الفن والثقافة."
+      }
+    ]
+  },
   "goals": {
     "strategic": [
       {
