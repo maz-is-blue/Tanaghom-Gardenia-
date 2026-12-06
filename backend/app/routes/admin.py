@@ -109,7 +109,8 @@ def home_page():
 def save_hero():
     data = load('home', {})
     data['hero'] = {k: request.form.get(k, '') for k in
-                    ('eyebrow_en', 'eyebrow_ar', 'tagline_en', 'tagline_ar')}
+                    ('eyebrow_en', 'eyebrow_ar', 'tagline_en', 'tagline_ar',
+                     'text_en', 'text_ar')}
     save_content('home', data)
     flash('Hero section saved.', 'success')
     return redirect(url_for('admin.home_page'))

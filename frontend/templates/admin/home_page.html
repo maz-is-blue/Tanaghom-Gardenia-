@@ -34,6 +34,16 @@
         <textarea name="tagline_ar" class="ar">{{ hero.get('tagline_ar','') }}</textarea>
       </div>
     </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Description paragraph — English</label>
+        <textarea name="text_en">{{ hero.get('text_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Description paragraph — Arabic</label>
+        <textarea name="text_ar" class="ar">{{ hero.get('text_ar','') }}</textarea>
+      </div>
+    </div>
     <button type="submit" class="btn btn-gold">Save Hero</button>
   </form>
 </div>

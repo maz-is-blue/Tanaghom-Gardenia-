@@ -1,23 +1,40 @@
 {
   "hero": {
-    "eyebrow_en": "Cultural & Civic Association · Est. 2016",
-    "eyebrow_ar": "جمعية ثقافية ومدنية · منذ ٢٠١٦",
+    "eyebrow_en": "Non-Profit Cultural & Artistic Association · Est. 2025",
+    "eyebrow_ar": "جمعية ثقافية فنية غير ربحية · منذ ٢٠٢٥",
     "tagline_en": "Art is everyone's right.",
-    "tagline_ar": "الفن حق الجميع"
+    "tagline_ar": "الفن حق للجميع",
+    "text_en": "A non-profit cultural and artistic association working to promote cultural participation and artistic creativity, and to create spaces that allow everyone to express themselves and participate through art -- alongside hosting and supporting independent artistic and cultural projects and initiatives.",
+    "text_ar": "جمعية ثقافية فنية غير ربحية، تعمل على تعزيز المشاركة الثقافية والإبداع الفني، وخلق مساحات تتيح للجميع التعبير والمشاركة من خلال الفن، إلى جانب احتضان ودعم المشاريع والمبادرات الفنية والثقافية المستقلة."
   },
   "hero_videos": [],
   "intro": {
     "lead_en": "A women-led association connecting <em>art with citizenship</em> — using music and choral performance to promote peace, dialogue, and social healing.",
     "lead_ar": "جمعية تقودها نساء تربط <em>الفن بالمواطنة</em> — تستخدم الموسيقى والغناء الكورالي لتعزيز السلام والحوار والتعافي الاجتماعي.",
-    "story_founding_en": "Tanaghom Gardenia was founded in Damascus in 2016 as a response to the growing silencing of women's voices and the shrinking space for collective expression. The founders — artists, musicians, and human rights advocates — believed that choral singing could become a peaceful, inclusive form of resistance and healing.",
-    "story_founding_ar": "تأسست تناغم غاردينيا في دمشق عام 2016 استجابةً للتهميش المتزايد لأصوات المرأة وتراجع مساحات التعبير الجماعي. آمن المؤسسون — فنانون وموسيقيون ومدافعون عن حقوق الإنسان — بأن الغناء الكورالي يمكن أن يكون شكلاً سلمياً وشاملاً من أشكال المقاومة والتعافي.",
-    "story_today_en": "Today, the association bridges art and civic engagement through two ensembles: <strong>Gardenia</strong>, a professional all-female choir, and <strong>Tanaghom</strong>, a youth choir devoted to peacebuilding and social cohesion across Syria.",
-    "story_today_ar": "اليوم، تجمع الجمعية بين الفن والمشاركة المدنية من خلال جوقتين: <strong>غاردينيا</strong>، جوقة نسائية احترافية، و<strong>تناغم</strong>، جوقة شبابية مكرسة لبناء السلام والتماسك الاجتماعي في سوريا."
+    "story_founding_en": "The Tanaghom Gardenia journey began in 2016 with an artistic and musical experience founded by a group of Syrian women musicians, which grew over the years into a broader space for cultural and artistic work. In 2025, the Tanaghom Gardenia association was founded as a non-profit cultural and artistic association, continuing to work on promoting everyone's right to access art and cultural participation, and hosting independent artistic and cultural projects and initiatives.",
+    "story_founding_ar": "انطلقت مسيرة تناغم غاردينيا عام 2016 من تجربة فنية وموسيقية أسستها مجموعة من الموسيقيات السوريات، لتتطور على مر السنوات نحو مساحة أوسع للعمل الثقافي والفني. وفي عام 2025، تأسست جمعية تناغم غاردينيا كجمعية ثقافية فنية غير ربحية، تواصل العمل على تعزيز حق الجميع في الوصول إلى الفن والمشاركة الثقافية، واحتضان المشاريع والمبادرات الفنية المستقلة.",
+    "story_today_en": "Today, the association hosts and supports two independently-led artistic projects: <strong>Gardenia</strong>, a professional all-female choir, and <strong>Tanaghom</strong>, a youth choir devoted to peacebuilding and social cohesion across Syria.",
+    "story_today_ar": "اليوم، تحتضن الجمعية وتدعم مشروعين فنيين مستقلين: <strong>غاردينيا</strong>، جوقة نسائية احترافية، و<strong>تناغم</strong>، جوقة شبابية مكرسة لبناء السلام والتماسك الاجتماعي في سوريا."
   },
   "stats": [
-    {"num": "250", "format": "+", "label_en": "Youth Trained", "label_ar": "شاب متدرب"},
-    {"num": "12", "format": "+", "label_en": "Concerts in 2025", "label_ar": "حفلة في 2025"},
-    {"num": "17", "format": "",  "label_en": "Workshops & Forums", "label_ar": "ورشة ومنتدى"}
+    {
+      "num": "250",
+      "format": "+",
+      "label_en": "Youth Trained",
+      "label_ar": "شاب متدرب"
+    },
+    {
+      "num": "12",
+      "format": "+",
+      "label_en": "Concerts in 2025",
+      "label_ar": "حفلة في 2025"
+    },
+    {
+      "num": "17",
+      "format": "",
+      "label_en": "Workshops & Forums",
+      "label_ar": "ورشة ومنتدى"
+    }
   ],
   "events": [
     {

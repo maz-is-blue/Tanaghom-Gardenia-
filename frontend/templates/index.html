@@ -136,6 +136,19 @@
     font-size: 19px; font-style: normal;
     color: rgba(168, 184, 162, 0.82);
   }
+  .hero-text {
+    max-width: 640px;
+    margin: 22px auto 0;
+    color: rgba(255,255,255,0.68);
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: 0;
+    animation: wordIn 0.9s var(--ease) 1.1s forwards;
+  }
+  .hero-text.ar {
+    font-size: 16.5px;
+    color: rgba(168, 184, 162, 0.78);
+  }
   .waveform {
     width: min(420px, 70vw);
     height: 48px;
@@ -677,8 +690,14 @@
   <div class="ar-name ar">تناغم غاردينيا</div>
   <p class="tagline">
     <span class="en">{{ hero.get('tagline_en', "Art is everyone's right.") }}</span>
-    <span class="ar">{{ hero.get('tagline_ar', "الفن حق الجميع") }}</span>
+    <span class="ar">{{ hero.get('tagline_ar', "الفن حق للجميع") }}</span>
   </p>
+  {% set hero_text_en = hero.get('text_en', '') %}
+  {% set hero_text_ar = hero.get('text_ar', '') %}
+  {% if hero_text_en or hero_text_ar %}
+  <p class="hero-text en">{{ hero_text_en }}</p>
+  <p class="hero-text ar" style="font-family: 'Zain', sans-serif;">{{ hero_text_ar }}</p>
+  {% endif %}
 
   <div class="waveform" id="waveform" aria-hidden="true"></div>
 
@@ -741,16 +760,16 @@
     </div>
     <div class="intro-body">
       <p class="en">
-        {{ intro.get('story_founding_en', "Tanaghom Gardenia was founded in Damascus in 2016 as a response to the growing silencing of women's voices and the shrinking space for collective expression. The founders — artists, musicians, and human rights advocates — believed that choral singing could become a peaceful, inclusive form of resistance and healing.") | safe }}
+        {{ intro.get('story_founding_en', "The Tanaghom Gardenia journey began in 2016 with an artistic and musical experience founded by a group of Syrian women musicians, which grew over the years into a broader space for cultural and artistic work. In 2025, the Tanaghom Gardenia association was founded as a non-profit cultural and artistic association, continuing to work on promoting everyone's right to access art and cultural participation, and hosting independent artistic and cultural projects and initiatives.") | safe }}
       </p>
       <p class="ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">
-        {{ intro.get('story_founding_ar', 'تأسست تناغم غاردينيا في دمشق عام 2016 استجابةً للتهميش المتزايد لأصوات المرأة وتراجع مساحات التعبير الجماعي. آمن المؤسسون — فنانون وموسيقيون ومدافعون عن حقوق الإنسان — بأن الغناء الكورالي يمكن أن يكون شكلاً سلمياً وشاملاً من أشكال المقاومة والتعافي.') | safe }}
+        {{ intro.get('story_founding_ar', 'انطلقت مسيرة تناغم غاردينيا عام 2016 من تجربة فنية وموسيقية أسستها مجموعة من الموسيقيات السوريات، لتتطور على مر السنوات نحو مساحة أوسع للعمل الثقافي والفني. وفي عام 2025، تأسست جمعية تناغم غاردينيا كجمعية ثقافية فنية غير ربحية، تواصل العمل على تعزيز حق الجميع في الوصول إلى الفن والمشاركة الثقافية، واحتضان المشاريع والمبادرات الفنية المستقلة.') | safe }}
       </p>
       <p class="en">
-        {{ intro.get('story_today_en', 'Today, the association bridges art and civic engagement through two ensembles: <strong>Gardenia</strong>, a professional all-female choir, and <strong>Tanaghom</strong>, a youth choir devoted to peacebuilding and social cohesion across Syria.') | safe }}
+        {{ intro.get('story_today_en', 'Today, the association hosts and supports two independently-led artistic projects: <strong>Gardenia</strong>, a professional all-female choir, and <strong>Tanaghom</strong>, a youth choir devoted to peacebuilding and social cohesion across Syria.') | safe }}
       </p>
       <p class="ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">
-        {{ intro.get('story_today_ar', 'اليوم، تجمع الجمعية بين الفن والمشاركة المدنية من خلال جوقتين: <strong>غاردينيا</strong>، جوقة نسائية احترافية، و<strong>تناغم</strong>، جوقة شبابية مكرسة لبناء السلام والتماسك الاجتماعي في سوريا.') | safe }}
+        {{ intro.get('story_today_ar', 'اليوم، تحتضن الجمعية وتدعم مشروعين فنيين مستقلين: <strong>غاردينيا</strong>، جوقة نسائية احترافية، و<strong>تناغم</strong>، جوقة شبابية مكرسة لبناء السلام والتماسك الاجتماعي في سوريا.') | safe }}
       </p>
       <a href="/about" class="text-link en" style="margin-top: 22px;">Read Our Full Story <span>→</span></a>
       <a href="/about" class="text-link ar" style="margin-top: 22px; font-family: 'Zain', sans-serif;">اقرأ قصتنا كاملة <span>←</span></a>
