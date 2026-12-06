@@ -680,8 +680,8 @@
   {% endif %}
   {% endif %}
   <div class="hero-eyebrow">
-    <span class="en">{{ hero.get('eyebrow_en', "Cultural & Civic Association · Est. 2016") }}</span>
-    <span class="ar">{{ hero.get('eyebrow_ar', "جمعية ثقافية ومدنية · منذ ٢٠١٦") }}</span>
+    <span class="en">{{ hero.get('eyebrow_en', "Non-Profit Cultural & Artistic Association · Est. 2025") }}</span>
+    <span class="ar">{{ hero.get('eyebrow_ar', "جمعية ثقافية فنية غير ربحية · منذ ٢٠٢٥") }}</span>
   </div>
   <h1 class="en">
     <span class="word">Tanaghom</span>
@@ -987,8 +987,8 @@
     {% set gi = content.home.get('get_involved', {}) %}
     <p class="en">{{ gi.get('text_en', 'We believe art is a human right. Whether you sing, create, or support — there is a place for you in our work across Syria.') }}</p>
     <p class="ar" style="font-family: 'Zain', sans-serif;">{{ gi.get('text_ar', 'نؤمن بأن الفن حق للجميع. سواء أكنت تغني أم تبدع أم تدعم — هناك مكان لك في عملنا عبر سوريا.') }}</p>
-    <a href="mailto:info@tanaghom-gardenia.org" class="cta magnetic en" style="margin-top: 36px;">Get in Touch <span class="arrow">→</span></a>
-    <a href="mailto:info@tanaghom-gardenia.org" class="cta magnetic ar" style="margin-top: 36px; font-family: 'Zain', sans-serif;">تواصل معنا <span class="arrow">←</span></a>
+    <a href="mailto:{{ content.settings.get('contact_email', 'info@tanaghomgardenia.org') }}" class="cta magnetic en" style="margin-top: 36px;">Get in Touch <span class="arrow">→</span></a>
+    <a href="mailto:{{ content.settings.get('contact_email', 'info@tanaghomgardenia.org') }}" class="cta magnetic ar" style="margin-top: 36px; font-family: 'Zain', sans-serif;">تواصل معنا <span class="arrow">←</span></a>
   </div>
 </section>
 {% endblock %}

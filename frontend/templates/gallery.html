@@ -395,7 +395,8 @@
   {% set press = content.gallery.get('press', {}) %}
   <p class="en">{{ press.get('text_en', 'High-resolution photographs, press releases for each concert, and biographies of our conductors and singers are available on request.') }}</p>
   <p class="ar" style="font-family:'Zain',sans-serif;">{{ press.get('text_ar', 'صور عالية الدقة وبيانات صحفية لكل حفلة وسير المايسترو والمغنين متاحة عند الطلب.') }}</p>
-  <a href="mailto:press@tanaghomgardenia.org" class="cta magnetic" style="margin-top: 38px;">press@tanaghomgardenia.org <span class="arrow">→</span></a>
+  {% set press_email = content.settings.get('press_email', 'press@tanaghomgardenia.org') %}
+  <a href="mailto:{{ press_email }}" class="cta magnetic" style="margin-top: 38px;">{{ press_email }} <span class="arrow">→</span></a>
 </section>
 
 <!-- ─── LIGHTBOX ─── -->
