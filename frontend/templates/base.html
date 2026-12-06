@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{% block title %}Tanaghom Gardenia · Choral Society{% endblock %}</title>
+<title>{% block title %}Tanaghom Gardenia · Non-Profit Cultural & Artistic Association{% endblock %}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Lalezar&display=swap" rel="stylesheet" />
@@ -44,12 +44,12 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="/" {% if active == 'home' %}class="current"{% endif %}><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
         <li><a href="/about" {% if active == 'about' %}class="current"{% endif %}><span class="en">About</span><span class="ar">عن الجمعية</span></a></li>
-        <li><a href="/choirs" {% if active == 'choirs' %}class="current"{% endif %}><span class="en">Choirs</span><span class="ar">الجوقات</span></a></li>
-        <li><a href="/gallery" {% if active == 'gallery' %}class="current"{% endif %}><span class="en">Gallery</span><span class="ar">المعرض</span></a></li>
+        <li><a href="/choirs" {% if active == 'choirs' %}class="current"{% endif %}><span class="en">Hosted Projects</span><span class="ar">المشاريع التي نحتضنها</span></a></li>
+        <li><a href="/gallery" {% if active == 'gallery' %}class="current"{% endif %}><span class="en">Activities & Events</span><span class="ar">الأنشطة والفعاليات</span></a></li>
         <li><a href="/music" {% if active == 'music' %}class="current"{% endif %}><span class="en">Music</span><span class="ar">الموسيقى</span></a></li>
         <li><a href="/calendar" {% if active == 'calendar' %}class="current"{% endif %}><span class="en">Calendar</span><span class="ar">التقويم</span></a></li>
         <li><a href="/stories" {% if active == 'stories' %}class="current"{% endif %}><span class="en">Stories</span><span class="ar">القصص</span></a></li>
-        <li><a href="/#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
+        <li><a href="/#contact"><span class="en">Contact</span><span class="ar">تواصل معنا</span></a></li>
       </ul>
     </nav>
     <div class="nav-right">
@@ -71,8 +71,8 @@
   {% set footer_city_en = content.settings.get('footer_city_en', '') %}
   <div class="footer-marquee" aria-hidden="true">
     <div class="footer-marquee-track">
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>{{ footer_city_en }}</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
-      <span>Tanaghom &amp; Gardenia</span><span>Choral Society</span><span>{{ footer_city_en }}</span><span>تناغم وغاردينيا</span><span>جمعية كورالية</span><span>Since 2019</span>
+      <span>Tanaghom Gardenia</span><span>Non-Profit Cultural &amp; Artistic Association</span><span>{{ footer_city_en }}</span><span>تناغم غاردينيا</span><span>جمعية ثقافية فنية غير ربحية</span>
+      <span>Tanaghom Gardenia</span><span>Non-Profit Cultural &amp; Artistic Association</span><span>{{ footer_city_en }}</span><span>تناغم غاردينيا</span><span>جمعية ثقافية فنية غير ربحية</span>
     </div>
   </div>
 
@@ -87,14 +87,14 @@
       <h4 class="ar">استكشف</h4>
       <ul class="en">
         <li><a href="/about">About</a></li>
-        <li><a href="/choirs">Our Choirs</a></li>
-        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/choirs">Hosted Projects</a></li>
+        <li><a href="/gallery">Activities &amp; Events</a></li>
         <li><a href="/#events">Events</a></li>
       </ul>
       <ul class="ar">
         <li><a href="/about">عن الجمعية</a></li>
-        <li><a href="/choirs">جوقاتنا</a></li>
-        <li><a href="/gallery">المعرض</a></li>
+        <li><a href="/choirs">المشاريع التي نحتضنها</a></li>
+        <li><a href="/gallery">الأنشطة والفعاليات</a></li>
         <li><a href="/#events">الفعاليات</a></li>
       </ul>
     </div>
