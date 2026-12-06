@@ -101,5 +101,9 @@
       "category": "concerts",
       "visible": true
     }
-  ]
+  ],
+  "get_involved": {
+    "text_en": "We believe that culture and art are open spaces for everyone. We invite artists, initiatives, institutions, and individuals to reach out to us, and to explore opportunities for collaboration and participation in building more open cultural and artistic spaces.",
+    "text_ar": "نؤمن بأن الثقافة والفن مساحتان مفتوحتان للجميع. ندعو الفنانين والمبادرات والمؤسسات والأفراد إلى التواصل معنا، واستكشاف فرص التعاون والمشاركة في بناء مساحات ثقافية وفنية أكثر انفتاحاً."
+  }
 }

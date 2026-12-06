@@ -936,14 +936,14 @@
       </svg>
       <div class="hl-inner">
         <div>
-          <div class="hl-num en">02 / Choirs</div>
-          <div class="hl-num ar">02 / الجوقات</div>
-          <h3><span class="en">Two ensembles</span><span class="ar">جوقتانا</span></h3>
+          <div class="hl-num en">02 / Projects</div>
+          <div class="hl-num ar">02 / المشاريع</div>
+          <h3><span class="en">Hosted Projects</span><span class="ar">مشاريع نحتضنها</span></h3>
         </div>
         <div>
           <p class="en">One a professional all-female choir, one a youth peacebuilding choir — united by the conviction that music is a tool for healing, solidarity, and civic change.</p>
           <p class="ar">جوقة نسائية احترافية وجوقة شبابية لبناء السلام — تجمعهما القناعة بأن الموسيقى أداة للتعافي والتضامن والتغيير المدني.</p>
-          <div class="hl-link en">Visit Choirs <span>→</span></div>
+          <div class="hl-link en">Visit Hosted Projects <span>→</span></div>
           <div class="hl-link ar">اعرف أكثر <span>←</span></div>
         </div>
       </div>
@@ -984,8 +984,9 @@
       <span class="en">Join our community.</span>
       <span class="ar">انضم إلى مجتمعنا</span>
     </h2>
-    <p class="en">We believe art is a human right. Whether you sing, create, or support — there is a place for you in our work across Syria.</p>
-    <p class="ar" style="font-family: 'Zain', sans-serif;">نؤمن بأن الفن حق للجميع. سواء أكنت تغني أم تبدع أم تدعم — هناك مكان لك في عملنا عبر سوريا.</p>
+    {% set gi = content.home.get('get_involved', {}) %}
+    <p class="en">{{ gi.get('text_en', 'We believe art is a human right. Whether you sing, create, or support — there is a place for you in our work across Syria.') }}</p>
+    <p class="ar" style="font-family: 'Zain', sans-serif;">{{ gi.get('text_ar', 'نؤمن بأن الفن حق للجميع. سواء أكنت تغني أم تبدع أم تدعم — هناك مكان لك في عملنا عبر سوريا.') }}</p>
     <a href="mailto:info@tanaghom-gardenia.org" class="cta magnetic en" style="margin-top: 36px;">Get in Touch <span class="arrow">→</span></a>
     <a href="mailto:info@tanaghom-gardenia.org" class="cta magnetic ar" style="margin-top: 36px; font-family: 'Zain', sans-serif;">تواصل معنا <span class="arrow">←</span></a>
   </div>

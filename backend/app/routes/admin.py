@@ -220,6 +220,18 @@ def event_delete(eid):
     flash('Event deleted.', 'success')
     return redirect(url_for('admin.home_page'))
 
+@admin_bp.route('/home/save-get-involved', methods=['POST'])
+@login_required
+def save_get_involved():
+    data = load('home', {})
+    data['get_involved'] = {
+        'text_en': request.form.get('text_en', ''),
+        'text_ar': request.form.get('text_ar', ''),
+    }
+    save_content('home', data)
+    flash('Get Involved text saved.', 'success')
+    return redirect(url_for('admin.home_page'))
+
 @admin_bp.route('/home/hero-video/add', methods=['POST'])
 @login_required
 def hero_video_add():
