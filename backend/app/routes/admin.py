@@ -187,7 +187,8 @@ def event_add():
         **{k: request.form.get(k, '') for k in
            ('day_en','day_ar','month_en','month_ar',
             'title_en','title_ar','type_en','type_ar',
-            'place_en','place_ar','url')}
+            'place_en','place_ar','url','category')},
+        'visible': request.form.get('visible') == 'on',
     })
     data['events'] = events
     save_content('home', data)
@@ -202,8 +203,9 @@ def event_edit(eid):
         if e['id'] == eid:
             for k in ('day_en','day_ar','month_en','month_ar',
                       'title_en','title_ar','type_en','type_ar',
-                      'place_en','place_ar','url'):
+                      'place_en','place_ar','url','category'):
                 e[k] = request.form.get(k, e.get(k, ''))
+            e['visible'] = request.form.get('visible') == 'on'
             break
     save_content('home', data)
     flash('Event updated.', 'success')

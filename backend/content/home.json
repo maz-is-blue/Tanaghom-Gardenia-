@@ -65,7 +65,9 @@
       "type_ar": "مساءً",
       "place_en": "Opera House · Drama Theatre",
       "place_ar": "دار الأوبرا · مسرح الدراما",
-      "url": "#"
+      "url": "#",
+      "category": "concerts",
+      "visible": false
     },
     {
       "id": 2,
@@ -79,7 +81,9 @@
       "type_ar": "عرض",
       "place_en": "To Be Announced",
       "place_ar": "سيُعلن قريباً",
-      "url": "#"
+      "url": "#",
+      "category": "exhibitions",
+      "visible": true
     },
     {
       "id": 3,
@@ -93,7 +97,9 @@
       "type_ar": "حفلة",
       "place_en": "Damascus",
       "place_ar": "دمشق",
-      "url": "#"
+      "url": "#",
+      "category": "concerts",
+      "visible": true
     }
   ]
 }

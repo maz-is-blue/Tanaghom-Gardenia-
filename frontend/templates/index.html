@@ -867,11 +867,13 @@
       <div class="section-eyebrow en">Upcoming</div>
       <div class="section-eyebrow ar">القادم</div>
       <h2 class="section-title"><span class="en">Upcoming <em>Events</em></span><span class="ar">الفعاليات القادمة</span></h2>
+      <p class="en" style="margin-top: 14px; color: var(--gray); font-size: 14px;">Workshops, dialogues, our music listening club, concerts, and cultural exhibitions.</p>
+      <p class="ar" style="margin-top: 14px; color: var(--gray); font-size: 15px; font-family: 'Zain', sans-serif;">ورشات، حوارات، نادي الاستماع الموسيقي، حفلات، ومعارض ثقافية.</p>
     </div>
   </div>
 
   <div class="events-list">
-    {% for ev in content.home.get('events', []) %}
+    {% for ev in content.home.get('events', []) | selectattr('visible', 'ne', False) | list %}
     <a href="{{ ev.url or '#' }}" class="event-row">
       <div>
         <div class="ev-day"><span class="en">{{ ev.day_en }}</span><span class="ar">{{ ev.day_ar }}</span></div>
