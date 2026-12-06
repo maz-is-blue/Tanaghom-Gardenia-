@@ -877,6 +877,7 @@ def gallery_add():
         'venueAr':  request.form.get('venueAr', ''),
         'ensemble': request.form.get('ensemble', 'gardenia'),
         'type':     request.form.get('type', 'concert'),
+        'category': request.form.get('category', ''),
         'year':     year,
         'size':     request.form.get('size', 'normal'),
         'image':    images[0] if images else '',
@@ -896,7 +897,7 @@ def gallery_edit(item_id):
     data = load('gallery', {'items': []})
     for item in data.get('items', []):
         if item['id'] == item_id:
-            for k in ('title','titleAr','dateAr','venue','venueAr','ensemble','type','size'):
+            for k in ('title','titleAr','dateAr','venue','venueAr','ensemble','type','category','size'):
                 item[k] = request.form.get(k, item.get(k, ''))
 
             date_raw = request.form.get('date_raw', '')

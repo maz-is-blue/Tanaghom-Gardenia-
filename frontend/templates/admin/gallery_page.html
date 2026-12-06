@@ -186,6 +186,20 @@
 
       <div class="frow single">
         <div class="fg">
+          <label>Category</label>
+          <select name="category">
+            <option value="">— None —</option>
+            <option value="cultural_events">Cultural Events &amp; Activities</option>
+            <option value="workshops">Artistic Workshops</option>
+            <option value="dialogues">Meetings &amp; Dialogues</option>
+            <option value="productions">Projects &amp; Artistic Productions</option>
+            <option value="concerts">Concerts &amp; Musical Performances</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="frow single">
+        <div class="fg">
           <label>Size</label>
           <select name="size">
             <option value="normal">Normal</option>
@@ -285,6 +299,20 @@
             <option value="workshop">Workshop</option>
             <option value="rehearsal">Rehearsal</option>
             <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="frow single">
+        <div class="fg">
+          <label>Category</label>
+          <select id="ef-category" name="category">
+            <option value="">— None —</option>
+            <option value="cultural_events">Cultural Events &amp; Activities</option>
+            <option value="workshops">Artistic Workshops</option>
+            <option value="dialogues">Meetings &amp; Dialogues</option>
+            <option value="productions">Projects &amp; Artistic Productions</option>
+            <option value="concerts">Concerts &amp; Musical Performances</option>
           </select>
         </div>
       </div>
@@ -465,6 +493,7 @@ function openEdit(item) {
   document.getElementById('ef-venueAr').value = item.venueAr || '';
   setSelect('ef-ensemble', item.ensemble || 'gardenia');
   setSelect('ef-type',     item.type     || 'concert');
+  setSelect('ef-category', item.category || '');
   setSelect('ef-size',     item.size     || 'normal');
 
   // Existing images

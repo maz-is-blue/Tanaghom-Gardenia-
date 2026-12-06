@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Gallery · Tanaghom Gardenia{% endblock %}
+{% block title %}Our Activities & Moments · Tanaghom Gardenia{% endblock %}
 
 {% block head_extra %}
 <style>
@@ -347,15 +347,15 @@
   {% include '_clef_svg.html' %}
   <div class="inner">
     <div class="breadcrumb">
-      <span class="en"><a href="/">Home</a><span class="sep">/</span><span>Gallery</span></span>
-      <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>المعرض</span></span>
+      <span class="en"><a href="/">Home</a><span class="sep">/</span><span>Activities &amp; Events</span></span>
+      <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>الأنشطة والفعاليات</span></span>
     </div>
     <div class="section-eyebrow en">Archive</div>
     <div class="section-eyebrow ar">الأرشيف</div>
-    <h1 class="en">From the <em>stage</em></h1>
-    <span class="ar">من على المسرح</span>
-    <p class="lede en">Six seasons in photographs — concerts in halls and churches, rehearsals in our hall, and the quieter moments between. Filter by season, ensemble, or kind.</p>
-    <p class="lede ar" style="font-family: 'Zain', sans-serif;">ستة مواسم في صور — حفلات في القاعات والكنائس، بروفات في قاعتنا، ولحظات هادئة بينهما. صفّي حسب الموسم أو الجوقة أو النوع.</p>
+    <h1 class="en">Our Activities &amp; <em>Moments</em></h1>
+    <span class="ar">أنشطتنا ولحظاتنا</span>
+    <p class="lede en">Workshops, dialogues, projects and productions, concerts, and cultural moments from across our hosted projects. Filter by category, season, or project.</p>
+    <p class="lede ar" style="font-family: 'Zain', sans-serif;">ورشات، حوارات، مشاريع وإنتاجات، حفلات، ولحظات ثقافية من مشاريعنا المُحتضَنة. صفّي حسب الفئة أو الموسم أو المشروع.</p>
   </div>
 </section>
 
@@ -364,8 +364,11 @@
   <div class="gal-filters">
     <div class="gal-filter-set" id="filterChips">
       <button class="filter-chip active" data-filter="all"><span class="en">All</span><span class="ar">الكل</span> <span class="count" data-c="all">14</span></button>
-      <button class="filter-chip" data-filter="concert"><span class="en">Concerts</span><span class="ar">حفلات</span> <span class="count" data-c="concert"></span></button>
-      <button class="filter-chip" data-filter="rehearsal"><span class="en">Rehearsals</span><span class="ar">بروفات</span> <span class="count" data-c="rehearsal"></span></button>
+      <button class="filter-chip" data-filter="cultural_events"><span class="en">Cultural Events &amp; Activities</span><span class="ar">الفعاليات والأنشطة الثقافية</span> <span class="count" data-c="cultural_events"></span></button>
+      <button class="filter-chip" data-filter="workshops"><span class="en">Artistic Workshops</span><span class="ar">الورشات الفنية</span> <span class="count" data-c="workshops"></span></button>
+      <button class="filter-chip" data-filter="dialogues"><span class="en">Meetings &amp; Dialogues</span><span class="ar">اللقاءات والحوارات</span> <span class="count" data-c="dialogues"></span></button>
+      <button class="filter-chip" data-filter="productions"><span class="en">Projects &amp; Artistic Productions</span><span class="ar">المشاريع والإنتاجات الفنية</span> <span class="count" data-c="productions"></span></button>
+      <button class="filter-chip" data-filter="concerts"><span class="en">Concerts &amp; Musical Performances</span><span class="ar">الحفلات والعروض الموسيقية</span> <span class="count" data-c="concerts"></span></button>
       <button class="filter-chip" data-filter="gardenia">Gardenia <span class="count" data-c="gardenia"></span></button>
       <button class="filter-chip" data-filter="tanaghom">Tanaghom <span class="count" data-c="tanaghom"></span></button>
       <button class="filter-chip" data-filter="2025">2025 <span class="count" data-c="2025"></span></button>
@@ -445,7 +448,7 @@ const grid = document.getElementById('galleryGrid');
 function renderGrid(items) {
   grid.innerHTML = items.map((m,i) => `
     <button class="gal-card ${m.size==='wide'?'size-wide':m.size==='tall'?'size-tall':m.size==='square'?'size-square':''}"
-            data-ensemble="${m.ensemble}" data-type="${m.type}" data-year="${m.year}" data-id="${m.id}">
+            data-ensemble="${m.ensemble}" data-type="${m.type}" data-category="${m.category || ''}" data-year="${m.year}" data-id="${m.id}">
       <div class="bg">${bgFor(m)}</div>
       <div class="overlay"></div>
       <div class="corner-num">${String(i+1).padStart(2,'0')}</div>
@@ -464,8 +467,12 @@ function renderGrid(items) {
 renderGrid(moments);
 
 function counts() {
-  const c = {all:moments.length,concert:0,rehearsal:0,gardenia:0,tanaghom:0,'2023':0,'2024':0,'2025':0};
-  moments.forEach(m => { c[m.type]++; c[m.ensemble]++; c[m.year]++; });
+  const c = {all:moments.length,concert:0,rehearsal:0,gardenia:0,tanaghom:0,'2023':0,'2024':0,'2025':0,
+             cultural_events:0,workshops:0,dialogues:0,productions:0,concerts:0};
+  moments.forEach(m => {
+    c[m.type]++; c[m.ensemble]++; c[m.year]++;
+    if (m.category) c[m.category] = (c[m.category] || 0) + 1;
+  });
   document.querySelectorAll('.filter-chip .count').forEach(el => { el.textContent = c[el.dataset.c] || 0; });
 }
 counts();
@@ -483,7 +490,7 @@ function applyFilter() {
   let shown = 0;
   grid.querySelectorAll('.gal-card').forEach(card => {
     const f = currentFilter;
-    const match = f==='all'||card.dataset.ensemble===f||card.dataset.type===f||card.dataset.year===f;
+    const match = f==='all'||card.dataset.ensemble===f||card.dataset.type===f||card.dataset.year===f||card.dataset.category===f;
     card.classList.toggle('hide',!match);
     if (match) shown++;
   });
