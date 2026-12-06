@@ -4,16 +4,69 @@
 
 {% block content %}
 {% set tracks = data.get('tracks', []) %}
+{% set page = choirs_text.get('page', {}) %}
 {% set gardenia_c = choirs_text.get('gardenia', {}) %}
 {% set tanaghom_c = choirs_text.get('tanaghom', {}) %}
 
 <div class="card">
   <div class="card-title">Choir Descriptions &amp; Text <span class="tag">Bilingual</span></div>
-  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">This is the written description, awards, and "get involved" text on the Choirs page for each ensemble.</p>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">This is the written description, awards, and "get involved" text on the Hosted Projects page for each ensemble.</p>
   <form method="POST" action="/admin/choirs/save-text">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:14px;color:var(--gold)">Gardenia</div>
+    <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:14px;color:var(--gold)">Page Header</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="page_eyebrow_en" value="{{ page.get('eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="page_eyebrow_ar" value="{{ page.get('eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Title — English</label>
+        <input type="text" name="page_title_en" value="{{ page.get('title_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Title — Arabic</label>
+        <input type="text" name="page_title_ar" value="{{ page.get('title_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Intro text — English</label>
+        <textarea name="page_lede_en">{{ page.get('lede_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Intro text — Arabic</label>
+        <textarea name="page_lede_ar" class="ar">{{ page.get('lede_ar','') }}</textarea>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Breadcrumb label — English</label>
+        <input type="text" name="page_breadcrumb_en" value="{{ page.get('breadcrumb_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Breadcrumb label — Arabic</label>
+        <input type="text" name="page_breadcrumb_ar" value="{{ page.get('breadcrumb_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-family:'Playfair Display',serif;font-size:16px;margin:24px 0 14px;color:var(--gold)">Gardenia</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Independence note — English</label>
+        <input type="text" name="gardenia_note_en" value="{{ gardenia_c.get('note_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Independence note — Arabic</label>
+        <input type="text" name="gardenia_note_ar" value="{{ gardenia_c.get('note_ar','') }}" class="ar">
+      </div>
+    </div>
     <div class="frow">
       <div class="fg">
         <label>Description — English</label>
@@ -36,6 +89,16 @@
     </div>
 
     <div style="font-family:'Playfair Display',serif;font-size:16px;margin:24px 0 14px;color:var(--gold)">Tanaghom</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Independence note — English</label>
+        <input type="text" name="tanaghom_note_en" value="{{ tanaghom_c.get('note_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Independence note — Arabic</label>
+        <input type="text" name="tanaghom_note_ar" value="{{ tanaghom_c.get('note_ar','') }}" class="ar">
+      </div>
+    </div>
     <div class="frow">
       <div class="fg">
         <label>Description — English</label>

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Choirs · Tanaghom Gardenia{% endblock %}
+{% block title %}Hosted Projects · Tanaghom Gardenia{% endblock %}
 
 {% block head_extra %}
 <style>
@@ -106,6 +106,18 @@
   }
   .cd-gardenia h2 .ar { color: var(--sage-deep); }
   .cd-tanaghom h2 .ar { color: var(--gold); }
+  .cd-hero .hosted-note {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    background: rgba(0,0,0,0.06);
+    color: var(--gray);
+  }
+  .cd-hero .hosted-note.ar { font-family: 'Zain', sans-serif; font-size: 12px; margin-inline-start: 8px; }
+  .cd-tanaghom .hosted-note { background: rgba(255,255,255,0.1); color: var(--gray-light); }
   .cd-hero .desc {
     font-family: 'Playfair Display', serif;
     font-size: 22px;
@@ -486,17 +498,18 @@
 <section class="page-head">
   {% set clef_color = 'rgba(160,160,160,0.10)' %}
   {% include '_clef_svg.html' %}
+  {% set cpage = content.choirs.get('page', {}) %}
   <div class="inner">
     <div class="breadcrumb">
-      <span class="en"><a href="/">Home</a><span class="sep">/</span><span>Choirs</span></span>
-      <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>الجوقات</span></span>
+      <span class="en"><a href="/">Home</a><span class="sep">/</span><span>{{ cpage.get('breadcrumb_en', 'Hosted Projects') }}</span></span>
+      <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>{{ cpage.get('breadcrumb_ar', 'المشاريع التي نحتضنها') }}</span></span>
     </div>
-    <div class="section-eyebrow en">Two Ensembles</div>
-    <div class="section-eyebrow ar">جوقتان</div>
-    <h1 class="en">Our <em>Choirs</em></h1>
-    <span class="ar">جوقتانا</span>
-    <p class="lede en">Two ensembles — one a professional all-female choir, one a youth peacebuilding choir — united by the conviction that music is a tool for healing, solidarity, and civic change.</p>
-    <p class="lede ar" style="font-family: 'Zain', sans-serif;">جوقتان — إحداهما نسائية احترافية والأخرى شبابية لبناء السلام — تجمعهما القناعة بأن الموسيقى أداة للتعافي والتضامن والتغيير المدني.</p>
+    <div class="section-eyebrow en">{{ cpage.get('eyebrow_en', 'Hosted Projects') }}</div>
+    <div class="section-eyebrow ar">{{ cpage.get('eyebrow_ar', 'مشاريع نحتضنها') }}</div>
+    <h1 class="en">{{ cpage.get('title_en', 'Hosted Projects') }}</h1>
+    <span class="ar">{{ cpage.get('title_ar', 'المشاريع التي نحتضنها') }}</span>
+    <p class="lede en">{{ cpage.get('lede_en', '') }}</p>
+    <p class="lede ar" style="font-family: 'Zain', sans-serif;">{{ cpage.get('lede_ar', '') }}</p>
   </div>
 </section>
 
@@ -520,6 +533,8 @@
         <span class="ar">غاردينيا</span>
       </h2>
       {% set gardenia_c = content.choirs.get('gardenia', {}) %}
+      <p class="hosted-note en">{{ gardenia_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
+      <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ gardenia_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
       <p class="desc en">{{ gardenia_c.get('desc_en', "A professional all-female choir of young Syrian women — combining traditional melodies with original compositions, using music as a tool for healing, solidarity, and women's empowerment.") }}</p>
       <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ gardenia_c.get('desc_ar', 'جوقة نسائية احترافية من الشابات السوريات — تجمع بين الألحان التراثية والتأليف الأصيل، مستخدمةً الموسيقى أداةً للتعافي والتضامن وتمكين المرأة.') }}</p>
       <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
@@ -670,6 +685,8 @@
         <span class="ar">تناغم</span>
       </h2>
       {% set tanaghom_c = content.choirs.get('tanaghom', {}) %}
+      <p class="hosted-note en">{{ tanaghom_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
+      <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ tanaghom_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
       <p class="desc en">{{ tanaghom_c.get('desc_en', 'A Syrian family of 250 young men and women from all walks of life — using music and group singing as a tool for positive communication, social cohesion, and peacebuilding across Syria.') }}</p>
       <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ tanaghom_c.get('desc_ar', 'عائلة سورية من 250 شاباً وشابةً من مختلف شرائح المجتمع — تستخدم الموسيقى والغناء الجماعي أداةً للتواصل الإيجابي والتماسك الاجتماعي وبناء السلام في سوريا.') }}</p>
       <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">

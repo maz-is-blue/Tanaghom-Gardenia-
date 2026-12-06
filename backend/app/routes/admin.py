@@ -719,10 +719,13 @@ def choirs_page():
 @login_required
 def save_choirs_text():
     data = load('choirs', {})
+    data['page'] = {k: request.form.get('page_' + k, '') for k in
+                    ('breadcrumb_en', 'breadcrumb_ar', 'eyebrow_en', 'eyebrow_ar',
+                     'title_en', 'title_ar', 'lede_en', 'lede_ar')}
     data['gardenia'] = {k: request.form.get('gardenia_' + k, '') for k in
-                        ('desc_en', 'desc_ar', 'achievements_en', 'achievements_ar')}
+                        ('note_en', 'note_ar', 'desc_en', 'desc_ar', 'achievements_en', 'achievements_ar')}
     data['tanaghom'] = {k: request.form.get('tanaghom_' + k, '') for k in
-                        ('desc_en', 'desc_ar', 'get_involved_en', 'get_involved_ar')}
+                        ('note_en', 'note_ar', 'desc_en', 'desc_ar', 'get_involved_en', 'get_involved_ar')}
     save_content('choirs', data)
     flash('Choir descriptions saved.', 'success')
     return redirect(url_for('admin.choirs_page'))
