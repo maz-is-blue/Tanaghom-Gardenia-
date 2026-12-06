@@ -787,8 +787,20 @@
   </div>
 </section>
 
-<!-- ─── CHOIRS ─── -->
+<!-- ─── HOSTED PROJECTS ─── -->
+{% set hp = content.home.get('hosted_projects', {}) %}
+<section class="hosted-projects-intro reveal" style="max-width: 760px; margin: 0 auto; padding: 60px 36px 0; text-align: center;">
+  <div class="section-eyebrow en" style="margin: 0 auto;">{{ hp.get('heading_en', 'Hosted Projects') }}</div>
+  <div class="section-eyebrow ar" style="margin: 0 auto;">{{ hp.get('heading_ar', 'المشاريع التي نحتضنها') }}</div>
+  <p class="en" style="margin-top: 18px; color: var(--gray); font-size: 15px; line-height: 1.75;">{{ hp.get('intro_en', '') }}</p>
+  <p class="ar" style="margin-top: 18px; color: var(--gray); font-size: 16px; line-height: 1.9; font-family: 'Zain', sans-serif;">{{ hp.get('intro_ar', '') }}</p>
+</section>
+
+{% set gardenia_hp = hp.get('gardenia', {}) %}
+{% set tanaghom_hp = hp.get('tanaghom', {}) %}
+{% set gardenia_first = gardenia_hp.get('order', 1) <= tanaghom_hp.get('order', 2) %}
 <section class="choirs reveal">
+  {% macro gardenia_panel() %}
   <div class="choir-panel gardenia">
     <img class="choir-decor" src="{{ asset_url('img/gardenia-wordmark.png') }}" alt="" aria-hidden="true">
     <div class="choir-label">
@@ -810,11 +822,12 @@
       <div class="item"><div class="num">3</div><div class="lbl en">Parts</div><div class="lbl ar">أجزاء</div></div>
       <div class="item"><div class="num">2016</div><div class="lbl en">Founded</div><div class="lbl ar">تأسست</div></div>
     </div>
+    <p class="choir-tagline en" style="margin-top: 14px; font-size: 12px; opacity: 0.7;">{{ gardenia_hp.get('tagline_en', '') }}</p>
+    <p class="choir-tagline ar" style="margin-top: 14px; font-size: 13px; opacity: 0.7; font-family: 'Zain', sans-serif;">{{ gardenia_hp.get('tagline_ar', '') }}</p>
     <a href="/choirs#gardenia" class="text-link on-dark choir-cta"><span class="en">Meet Gardenia <span>→</span></span><span class="ar">تعرف على غاردينيا <span>←</span></span></a>
   </div>
-
-  <div class="staff-divider" aria-hidden="true"></div>
-
+  {% endmacro %}
+  {% macro tanaghom_panel() %}
   <div class="choir-panel tanaghom">
     <div class="choir-decor choir-decor-mask" style="-webkit-mask-image:url('{{ asset_url('img/tanaghom-wordmark.png') }}');mask-image:url('{{ asset_url('img/tanaghom-wordmark.png') }}');"></div>
     <div class="choir-label">
@@ -836,8 +849,15 @@
       <div class="item"><div class="num">SATB</div><div class="lbl en">Voices</div><div class="lbl ar">أصوات</div></div>
       <div class="item"><div class="num">2019</div><div class="lbl en">Founded</div><div class="lbl ar">تأسست</div></div>
     </div>
+    <p class="choir-tagline en" style="margin-top: 14px; font-size: 12px; opacity: 0.7;">{{ tanaghom_hp.get('tagline_en', '') }}</p>
+    <p class="choir-tagline ar" style="margin-top: 14px; font-size: 13px; opacity: 0.7; font-family: 'Zain', sans-serif;">{{ tanaghom_hp.get('tagline_ar', '') }}</p>
     <a href="/choirs#tanaghom" class="text-link gold choir-cta"><span class="en">Meet Tanaghom <span>→</span></span><span class="ar">تعرف على تناغم <span>←</span></span></a>
   </div>
+  {% endmacro %}
+
+  {% if gardenia_first %}{{ gardenia_panel() }}{% else %}{{ tanaghom_panel() }}{% endif %}
+  <div class="staff-divider" aria-hidden="true"></div>
+  {% if gardenia_first %}{{ tanaghom_panel() }}{% else %}{{ gardenia_panel() }}{% endif %}
 </section>
 
 <!-- ─── EVENTS TEASER ─── -->

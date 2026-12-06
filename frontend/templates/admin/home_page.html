@@ -140,6 +140,77 @@
   </form>
 </div>
 
+<!-- Hosted Projects section -->
+{% set hp = data.get('hosted_projects', {}) %}
+{% set gardenia_hp = hp.get('gardenia', {}) %}
+{% set tanaghom_hp = hp.get('tanaghom', {}) %}
+<div class="card">
+  <div class="card-title">Hosted Projects Section <span class="tag">Bilingual</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">The "Hosted Projects" intro and the tag line shown under each project card (Gardenia / Tanaghom) on the Home page. The Order fields control which card shows first.</p>
+  <form method="POST" action="/admin/home/save-hosted-projects">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="frow">
+      <div class="fg">
+        <label>Section heading — English</label>
+        <input type="text" name="heading_en" value="{{ hp.get('heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Section heading — Arabic</label>
+        <input type="text" name="heading_ar" value="{{ hp.get('heading_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Intro — English</label>
+        <textarea name="intro_en">{{ hp.get('intro_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Intro — Arabic</label>
+        <textarea name="intro_ar" class="ar">{{ hp.get('intro_ar','') }}</textarea>
+      </div>
+    </div>
+    <div style="background:var(--surf2);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:14px">
+      <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Gardenia Card</div>
+      <div class="frow">
+        <div class="fg">
+          <label>Tag line — English</label>
+          <input type="text" name="gardenia_tagline_en" value="{{ gardenia_hp.get('tagline_en','') }}">
+        </div>
+        <div class="fg">
+          <label>Tag line — Arabic</label>
+          <input type="text" name="gardenia_tagline_ar" value="{{ gardenia_hp.get('tagline_ar','') }}" class="ar">
+        </div>
+      </div>
+      <div class="frow single">
+        <div class="fg">
+          <label>Order (lower shows first)</label>
+          <input type="number" name="gardenia_order" value="{{ gardenia_hp.get('order', 1) }}" style="max-width:120px">
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surf2);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:14px">
+      <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Tanaghom Card</div>
+      <div class="frow">
+        <div class="fg">
+          <label>Tag line — English</label>
+          <input type="text" name="tanaghom_tagline_en" value="{{ tanaghom_hp.get('tagline_en','') }}">
+        </div>
+        <div class="fg">
+          <label>Tag line — Arabic</label>
+          <input type="text" name="tanaghom_tagline_ar" value="{{ tanaghom_hp.get('tagline_ar','') }}" class="ar">
+        </div>
+      </div>
+      <div class="frow single">
+        <div class="fg">
+          <label>Order (lower shows first)</label>
+          <input type="number" name="tanaghom_order" value="{{ tanaghom_hp.get('order', 2) }}" style="max-width:120px">
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-gold">Save Hosted Projects</button>
+  </form>
+</div>
+
 <!-- Stats -->
 <div class="card">
   <div class="card-title">Stats Bar <span class="tag">Numbers</span></div>

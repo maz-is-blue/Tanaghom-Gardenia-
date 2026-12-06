@@ -127,6 +127,38 @@ def save_intro():
     flash('Story saved.', 'success')
     return redirect(url_for('admin.home_page'))
 
+@admin_bp.route('/home/save-hosted-projects', methods=['POST'])
+@login_required
+def save_hosted_projects():
+    data = load('home', {})
+    try:
+        gardenia_order = int(request.form.get('gardenia_order', 1))
+    except ValueError:
+        gardenia_order = 1
+    try:
+        tanaghom_order = int(request.form.get('tanaghom_order', 2))
+    except ValueError:
+        tanaghom_order = 2
+    data['hosted_projects'] = {
+        'heading_en': request.form.get('heading_en', ''),
+        'heading_ar': request.form.get('heading_ar', ''),
+        'intro_en': request.form.get('intro_en', ''),
+        'intro_ar': request.form.get('intro_ar', ''),
+        'gardenia': {
+            'order': gardenia_order,
+            'tagline_en': request.form.get('gardenia_tagline_en', ''),
+            'tagline_ar': request.form.get('gardenia_tagline_ar', ''),
+        },
+        'tanaghom': {
+            'order': tanaghom_order,
+            'tagline_en': request.form.get('tanaghom_tagline_en', ''),
+            'tagline_ar': request.form.get('tanaghom_tagline_ar', ''),
+        },
+    }
+    save_content('home', data)
+    flash('Hosted Projects section saved.', 'success')
+    return redirect(url_for('admin.home_page'))
+
 @admin_bp.route('/home/save-stats', methods=['POST'])
 @login_required
 def save_home_stats():
