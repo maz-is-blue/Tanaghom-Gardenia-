@@ -4,13 +4,6 @@
 
 {% block head_extra %}
 <style>
-  /* Tabs follow immediately after the page head on this page (no section
-     in between), so trim the shared .page-head's bottom padding here only. */
-  .page-head { padding-bottom: 40px; }
-  @media (max-width: 600px) {
-    .page-head { padding-bottom: 32px; }
-  }
-
   /* ─── tab switcher ─── */
   .choir-tabs-wrap {
     background: var(--black);
@@ -501,25 +494,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- ─── PAGE HEAD ─── -->
-<section class="page-head">
-  {% set clef_color = 'rgba(160,160,160,0.10)' %}
-  {% include '_clef_svg.html' %}
-  {% set cpage = content.choirs.get('page', {}) %}
-  <div class="inner">
-    <div class="breadcrumb">
-      <span class="en"><a href="/">Home</a><span class="sep">/</span><span>{{ cpage.get('breadcrumb_en', 'Hosted Projects') }}</span></span>
-      <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>{{ cpage.get('breadcrumb_ar', 'المشاريع التي نحتضنها') }}</span></span>
-    </div>
-    <div class="section-eyebrow en">{{ cpage.get('eyebrow_en', 'Hosted Projects') }}</div>
-    <div class="section-eyebrow ar">{{ cpage.get('eyebrow_ar', 'مشاريع نحتضنها') }}</div>
-    <h1 class="en">{{ cpage.get('title_en', 'Hosted Projects') }}</h1>
-    <span class="ar">{{ cpage.get('title_ar', 'المشاريع التي نحتضنها') }}</span>
-    <p class="lede en">{{ cpage.get('lede_en', '') }}</p>
-    <p class="lede ar" style="font-family: 'Zain', sans-serif;">{{ cpage.get('lede_ar', '') }}</p>
-  </div>
-</section>
-
 <!-- ─── TABS ─── -->
 <div class="choir-tabs-wrap">
   <div class="choir-tabs" role="tablist">
