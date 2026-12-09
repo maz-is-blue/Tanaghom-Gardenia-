@@ -85,13 +85,12 @@
   .cd-hero {
     max-width: 1280px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 80px;
-    align-items: start;
     padding-bottom: 80px;
     border-bottom: 1px solid var(--line);
   }
+  /* clearfix: the meta-stack below floats, so the border-bottom above
+     needs to sit under it, not under the (possibly shorter) text column */
+  .cd-hero::after { content: ""; display: table; clear: both; }
   .cd-tanaghom .cd-hero { border-bottom-color: var(--line-dark); }
 
   .cd-hero h2 {
@@ -124,10 +123,16 @@
     font-style: italic;
     line-height: 1.4;
     margin-top: 36px;
-    max-width: 480px;
     opacity: 0.85;
   }
+  /* Floated (not a grid column) so the description text wraps alongside
+     it and then continues at full width once it runs past the box,
+     instead of staying narrow for its whole height. */
   .cd-hero .meta-stack {
+    float: right;
+    width: 360px;
+    margin-left: 48px;
+    margin-bottom: 24px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -159,7 +164,7 @@
     line-height: 1;
   }
   @media (max-width: 900px) {
-    .cd-hero { grid-template-columns: 1fr; gap: 36px; }
+    .cd-hero .meta-stack { float: none; width: 100%; margin-left: 0; margin-bottom: 32px; }
   }
 
   /* ─── voice sections ─── */
@@ -506,23 +511,15 @@
 <!-- ─── GARDENIA ─── -->
 <section class="choir-detail cd-gardenia active" id="gardenia">
   <div class="cd-hero">
-    <div>
-      <div class="section-eyebrow en">Women's Choir</div>
-      <div class="section-eyebrow ar">كورال نسائي احترافي</div>
-      <h2>
-        <span class="en">Gardenia</span>
-        <span class="ar">غاردينيا</span>
-      </h2>
-      {% set gardenia_c = content.choirs.get('gardenia', {}) %}
-      <p class="hosted-note en">{{ gardenia_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
-      <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ gardenia_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
-      <p class="desc en">{{ gardenia_c.get('desc_en', "A professional all-female choir of young Syrian women — combining traditional melodies with original compositions, using music as a tool for healing, solidarity, and women's empowerment.") }}</p>
-      <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ gardenia_c.get('desc_ar', 'جوقة نسائية احترافية من الشابات السوريات — تجمع بين الألحان التراثية والتأليف الأصيل، مستخدمةً الموسيقى أداةً للتعافي والتضامن وتمكين المرأة.') }}</p>
-      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#gardenia-listen" class="cta magnetic" style="background: var(--sage-deep); border-color: var(--sage-deep); color: var(--white);"><span class="en">Our Works <span class="arrow">→</span></span><span class="ar">أعمالنا <span class="arrow">←</span></span></a>
-        <a href="#gardenia-audition" class="text-link" style="color: var(--black); padding: 18px 0;"><span class="en">Get Involved <span>→</span></span><span class="ar">شارك معنا <span>←</span></span></a>
-      </div>
-    </div>
+    <div class="section-eyebrow en">Women's Choir</div>
+    <div class="section-eyebrow ar">كورال نسائي احترافي</div>
+    <h2>
+      <span class="en">Gardenia</span>
+      <span class="ar">غاردينيا</span>
+    </h2>
+    {% set gardenia_c = content.choirs.get('gardenia', {}) %}
+    <p class="hosted-note en">{{ gardenia_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
+    <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ gardenia_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
     <div class="meta-stack">
       <div class="pair"><span class="k en">Founded</span><span class="k ar">تأسست</span><span class="v">2016</span></div>
       <div class="pair"><span class="k en">Type</span><span class="k ar">النوع</span><span class="v en">All-Female</span><span class="v ar">نسائية</span></div>
@@ -530,6 +527,12 @@
       <div class="pair"><span class="k en">Founders</span><span class="k ar">المؤسسون</span><span class="v">Harb &amp; Bakleh</span></div>
       <div class="pair"><span class="k en">Award</span><span class="k ar">الجائزة</span><span class="v en">Dubai 2019</span><span class="v ar">دبي 2019</span></div>
       <div class="pair"><span class="k en">City</span><span class="k ar">المدينة</span><span class="v en">Damascus, Syria</span><span class="v ar">دمشق، سوريا</span></div>
+    </div>
+    <p class="desc en">{{ gardenia_c.get('desc_en', "A professional all-female choir of young Syrian women — combining traditional melodies with original compositions, using music as a tool for healing, solidarity, and women's empowerment.") }}</p>
+    <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ gardenia_c.get('desc_ar', 'جوقة نسائية احترافية من الشابات السوريات — تجمع بين الألحان التراثية والتأليف الأصيل، مستخدمةً الموسيقى أداةً للتعافي والتضامن وتمكين المرأة.') }}</p>
+    <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+      <a href="#gardenia-listen" class="cta magnetic" style="background: var(--sage-deep); border-color: var(--sage-deep); color: var(--white);"><span class="en">Our Works <span class="arrow">→</span></span><span class="ar">أعمالنا <span class="arrow">←</span></span></a>
+      <a href="#gardenia-audition" class="text-link" style="color: var(--black); padding: 18px 0;"><span class="en">Get Involved <span>→</span></span><span class="ar">شارك معنا <span>←</span></span></a>
     </div>
   </div>
 
@@ -658,23 +661,15 @@
 <!-- ─── TANAGHOM ─── -->
 <section class="choir-detail cd-tanaghom" id="tanaghom">
   <div class="cd-hero">
-    <div>
-      <div class="section-eyebrow en">Youth Choir</div>
-      <div class="section-eyebrow ar">كورال الشباب</div>
-      <h2>
-        <span class="en">Tanaghom</span>
-        <span class="ar">تناغم</span>
-      </h2>
-      {% set tanaghom_c = content.choirs.get('tanaghom', {}) %}
-      <p class="hosted-note en">{{ tanaghom_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
-      <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ tanaghom_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
-      <p class="desc en">{{ tanaghom_c.get('desc_en', 'A Syrian family of 250 young men and women from all walks of life — using music and group singing as a tool for positive communication, social cohesion, and peacebuilding across Syria.') }}</p>
-      <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ tanaghom_c.get('desc_ar', 'عائلة سورية من 250 شاباً وشابةً من مختلف شرائح المجتمع — تستخدم الموسيقى والغناء الجماعي أداةً للتواصل الإيجابي والتماسك الاجتماعي وبناء السلام في سوريا.') }}</p>
-      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#tanaghom-listen" class="cta magnetic"><span class="en">Our Album <span class="arrow">→</span></span><span class="ar">ألبومنا <span class="arrow">←</span></span></a>
-        <a href="#tanaghom-audition" class="text-link on-dark"><span class="en">Join Us <span>→</span></span><span class="ar">انضم إلينا <span>←</span></span></a>
-      </div>
-    </div>
+    <div class="section-eyebrow en">Youth Choir</div>
+    <div class="section-eyebrow ar">كورال الشباب</div>
+    <h2>
+      <span class="en">Tanaghom</span>
+      <span class="ar">تناغم</span>
+    </h2>
+    {% set tanaghom_c = content.choirs.get('tanaghom', {}) %}
+    <p class="hosted-note en">{{ tanaghom_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
+    <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ tanaghom_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
     <div class="meta-stack">
       <div class="pair"><span class="k en">Founded</span><span class="k ar">تأسست</span><span class="v">2019</span></div>
       <div class="pair"><span class="k en">Members</span><span class="k ar">الأعضاء</span><span class="v">250+</span></div>
@@ -682,6 +677,12 @@
       <div class="pair"><span class="k en">Funder</span><span class="k ar">الممول</span><span class="v">UNDP</span></div>
       <div class="pair"><span class="k en">Songs</span><span class="k ar">الأغاني</span><span class="v en">15+ original</span><span class="v ar">15+ أغنية أصيلة</span></div>
       <div class="pair"><span class="k en">Status</span><span class="k ar">الحالة</span><span class="v en">Coming Soon</span><span class="v ar">قريباً</span></div>
+    </div>
+    <p class="desc en">{{ tanaghom_c.get('desc_en', 'A Syrian family of 250 young men and women from all walks of life — using music and group singing as a tool for positive communication, social cohesion, and peacebuilding across Syria.') }}</p>
+    <p class="desc ar" style="font-family: 'Zain', sans-serif; direction: rtl; text-align: right;">{{ tanaghom_c.get('desc_ar', 'عائلة سورية من 250 شاباً وشابةً من مختلف شرائح المجتمع — تستخدم الموسيقى والغناء الجماعي أداةً للتواصل الإيجابي والتماسك الاجتماعي وبناء السلام في سوريا.') }}</p>
+    <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+      <a href="#tanaghom-listen" class="cta magnetic"><span class="en">Our Album <span class="arrow">→</span></span><span class="ar">ألبومنا <span class="arrow">←</span></span></a>
+      <a href="#tanaghom-audition" class="text-link on-dark"><span class="en">Join Us <span>→</span></span><span class="ar">انضم إلينا <span>←</span></span></a>
     </div>
   </div>
 
