@@ -105,18 +105,6 @@
   }
   .cd-gardenia h2 .ar { color: var(--sage-deep); }
   .cd-tanaghom h2 .ar { color: var(--gold); }
-  .cd-hero .hosted-note {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    background: rgba(0,0,0,0.06);
-    color: var(--gray);
-  }
-  .cd-hero .hosted-note.ar { font-family: 'Zain', sans-serif; font-size: 12px; margin-inline-start: 8px; }
-  .cd-tanaghom .hosted-note { background: rgba(255,255,255,0.1); color: var(--gray-light); }
   .cd-hero .desc {
     font-family: 'Playfair Display', serif;
     font-size: 22px;
@@ -518,8 +506,6 @@
       <span class="ar">غاردينيا</span>
     </h2>
     {% set gardenia_c = content.choirs.get('gardenia', {}) %}
-    <p class="hosted-note en">{{ gardenia_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
-    <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ gardenia_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
     <div class="meta-stack">
       <div class="pair"><span class="k en">Founded</span><span class="k ar">تأسست</span><span class="v">2016</span></div>
       <div class="pair"><span class="k en">Type</span><span class="k ar">النوع</span><span class="v en">All-Female</span><span class="v ar">نسائية</span></div>
@@ -668,8 +654,6 @@
       <span class="ar">تناغم</span>
     </h2>
     {% set tanaghom_c = content.choirs.get('tanaghom', {}) %}
-    <p class="hosted-note en">{{ tanaghom_c.get('note_en', 'An artistically independent project, hosted by the Tanaghom Gardenia association.') }}</p>
-    <p class="hosted-note ar" style="font-family: 'Zain', sans-serif;">{{ tanaghom_c.get('note_ar', 'مشروع مستقل فنياً وتحتضنه جمعية تناغم غاردينيا.') }}</p>
     <div class="meta-stack">
       <div class="pair"><span class="k en">Founded</span><span class="k ar">تأسست</span><span class="v">2019</span></div>
       <div class="pair"><span class="k en">Members</span><span class="k ar">الأعضاء</span><span class="v">250+</span></div>
