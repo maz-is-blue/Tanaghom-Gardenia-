@@ -1,4 +1,38 @@
 {
+  "page": {
+    "eyebrow_en": "Our Association",
+    "eyebrow_ar": "جمعيتنا",
+    "title_en": "About *Us*",
+    "title_ar": "عن الجمعية",
+    "subtitle_en": "A women-led cultural and civic association, established in 2025, growing out of an artistic experience that began in Damascus in 2016. We connect art with citizenship and human rights, believing that culture can rebuild trust and solidarity in post-conflict societies.",
+    "subtitle_en_pending_review": true,
+    "subtitle_ar": "جمعية ثقافية ومدنية تقودها نساء، تأسست عام 2025، انطلاقاً من تجربة فنية بدأت في دمشق عام 2016. نربط الفن بالمواطنة وحقوق الإنسان، إيماناً بأن الثقافة قادرة على إعادة بناء الثقة والتضامن في المجتمعات ما بعد النزاع.",
+    "subtitle_ar_pending_review": true
+  },
+  "mission": {
+    "eyebrow_en": "Mission",
+    "eyebrow_ar": "رسالتنا",
+    "headline_en": "We connect *art with citizenship* and human rights — culture rebuilding trust in post-conflict societies.",
+    "headline_ar": "نربط *الفن بالمواطنة* وحقوق الإنسان — الثقافة تُعيد بناء الثقة في مجتمعات ما بعد النزاع."
+  },
+  "section_heads": {
+    "goals_eyebrow_en": "Where We're Headed",
+    "goals_eyebrow_ar": "إلى أين نتجه",
+    "goals_heading_en": "Our Goals",
+    "goals_heading_ar": "أهدافنا",
+    "values_eyebrow_en": "What Guides Us",
+    "values_eyebrow_ar": "ما يوجّهنا",
+    "values_heading_en": "Our Values",
+    "values_heading_ar": "قيمنا",
+    "partners_eyebrow_en": "Recognition",
+    "partners_eyebrow_ar": "تقدير وشراكات",
+    "partners_heading_en": "Partners & Supporters",
+    "partners_heading_ar": "شركاؤنا والجهات الداعمة",
+    "cta_eyebrow_en": "Connect With Us",
+    "cta_eyebrow_ar": "تواصل معنا",
+    "cta_heading_en": "Support our work",
+    "cta_heading_ar": "ادعموا عملنا"
+  },
   "stats": [
     {
       "num": "250",

@@ -303,6 +303,37 @@ def about_page():
     return render_template('admin/about_page.html', active='about',
                            data=load('about', {}))
 
+@admin_bp.route('/about/save-page-head', methods=['POST'])
+@login_required
+def save_about_page_head():
+    data = load('about', {})
+    data['page'] = {k: request.form.get(k, '') for k in
+                    ('eyebrow_en', 'eyebrow_ar', 'title_en', 'title_ar',
+                     'subtitle_en', 'subtitle_ar')}
+    data['mission'] = {
+        'eyebrow_en': request.form.get('mission_eyebrow_en', ''),
+        'eyebrow_ar': request.form.get('mission_eyebrow_ar', ''),
+        'headline_en': request.form.get('mission_headline_en', ''),
+        'headline_ar': request.form.get('mission_headline_ar', ''),
+    }
+    save_content('about', data)
+    flash('Page header & Mission saved.', 'success')
+    return redirect(url_for('admin.about_page'))
+
+@admin_bp.route('/about/save-section-heads', methods=['POST'])
+@login_required
+def save_about_section_heads():
+    data = load('about', {})
+    data['section_heads'] = {k: request.form.get(k, '') for k in (
+        'goals_eyebrow_en', 'goals_eyebrow_ar', 'goals_heading_en', 'goals_heading_ar',
+        'values_eyebrow_en', 'values_eyebrow_ar', 'values_heading_en', 'values_heading_ar',
+        'partners_eyebrow_en', 'partners_eyebrow_ar', 'partners_heading_en', 'partners_heading_ar',
+        'cta_eyebrow_en', 'cta_eyebrow_ar', 'cta_heading_en', 'cta_heading_ar',
+    )}
+    save_content('about', data)
+    flash('Section headings saved.', 'success')
+    return redirect(url_for('admin.about_page'))
+
 @admin_bp.route('/about/save-story', methods=['POST'])
 @login_required
 def save_about_story():

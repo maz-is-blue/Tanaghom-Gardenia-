@@ -382,20 +382,22 @@
 <section class="page-head">
   {% set clef_color = 'rgba(160,160,160,0.10)' %}
   {% include '_clef_svg.html' %}
+  {% set about_page = content.about.get('page', {}) %}
+  {% set about_mission = content.about.get('mission', {}) %}
   <div class="inner">
     <div class="breadcrumb">
       <span class="en"><a href="/">Home</a><span class="sep">/</span><span>About</span></span>
       <span class="ar"><a href="/">الرئيسية</a><span class="sep">/</span><span>عن الجمعية</span></span>
     </div>
-    <div class="section-eyebrow en">Our Association</div>
-    <div class="section-eyebrow ar">جمعيتنا</div>
-    <h1 class="en">About <em>Us</em></h1>
-    <span class="ar">عن الجمعية</span>
+    <div class="section-eyebrow en">{{ about_page.get('eyebrow_en') or 'Our Association' }}</div>
+    <div class="section-eyebrow ar">{{ about_page.get('eyebrow_ar') or 'جمعيتنا' }}</div>
+    <h1 class="en">{{ (about_page.get('title_en') or 'About *Us*') | emphasis }}</h1>
+    <span class="ar">{{ about_page.get('title_ar') or 'عن الجمعية' }}</span>
     <p class="lede en">
-      A women-led cultural and civic association founded in Damascus in 2016. We connect art with citizenship and human rights, believing that culture can rebuild trust and solidarity in post-conflict societies.
+      {{ about_page.get('subtitle_en') or "A women-led cultural and civic association, established in 2025, growing out of an artistic experience that began in Damascus in 2016. We connect art with citizenship and human rights, believing that culture can rebuild trust and solidarity in post-conflict societies." }}
     </p>
     <p class="lede ar" style="font-family: 'Zain', sans-serif;">
-      جمعية ثقافية ومدنية تقودها نساء، تأسست في دمشق عام 2016. نربط الفن بالمواطنة وحقوق الإنسان، إيماناً بأن الثقافة قادرة على إعادة بناء الثقة والتضامن في المجتمعات ما بعد النزاع.
+      {{ about_page.get('subtitle_ar') or "جمعية ثقافية ومدنية تقودها نساء، تأسست عام 2025، انطلاقاً من تجربة فنية بدأت في دمشق عام 2016. نربط الفن بالمواطنة وحقوق الإنسان، إيماناً بأن الثقافة قادرة على إعادة بناء الثقة والتضامن في المجتمعات ما بعد النزاع." }}
     </p>
   </div>
 </section>
@@ -404,13 +406,13 @@
 <section class="mission reveal">
   <div class="mission-grid">
     <div>
-      <div class="section-eyebrow en">Mission</div>
-      <div class="section-eyebrow ar">رسالتنا</div>
+      <div class="section-eyebrow en">{{ about_mission.get('eyebrow_en') or 'Mission' }}</div>
+      <div class="section-eyebrow ar">{{ about_mission.get('eyebrow_ar') or 'رسالتنا' }}</div>
       <p class="mission-lead en">
-        We connect <em>art with citizenship</em> and human rights — culture rebuilding trust in post-conflict societies.
+        {{ (about_mission.get('headline_en') or 'We connect *art with citizenship* and human rights — culture rebuilding trust in post-conflict societies.') | emphasis }}
       </p>
       <p class="mission-lead ar" style="font-family: 'Zain', sans-serif; direction: rtl;">
-        نربط <em>الفن بالمواطنة</em> وحقوق الإنسان — الثقافة تُعيد بناء الثقة في مجتمعات ما بعد النزاع.
+        {{ (about_mission.get('headline_ar') or 'نربط *الفن بالمواطنة* وحقوق الإنسان — الثقافة تُعيد بناء الثقة في مجتمعات ما بعد النزاع.') | emphasis }}
       </p>
     </div>
     <div class="mission-body">
@@ -460,10 +462,11 @@
 <section class="values reveal">
   {% set goals = content.about.get('goals', {}) %}
   {% set strategic = goals.get('strategic', []) %}
+  {% set section_heads = content.about.get('section_heads', {}) %}
   <div class="values-head">
-    <div class="section-eyebrow en" style="margin: 0 auto;">Where We're Headed</div>
-    <div class="section-eyebrow ar" style="margin: 0 auto;">إلى أين نتجه</div>
-    <h2 class="section-title"><span class="en">Our Goals</span><span class="ar">أهدافنا</span></h2>
+    <div class="section-eyebrow en" style="margin: 0 auto;">{{ section_heads.get('goals_eyebrow_en') or "Where We're Headed" }}</div>
+    <div class="section-eyebrow ar" style="margin: 0 auto;">{{ section_heads.get('goals_eyebrow_ar') or 'إلى أين نتجه' }}</div>
+    <h2 class="section-title"><span class="en">{{ section_heads.get('goals_heading_en') or 'Our Goals' }}</span><span class="ar">{{ section_heads.get('goals_heading_ar') or 'أهدافنا' }}</span></h2>
   </div>
 
   <div class="values-grid">
@@ -482,10 +485,11 @@
 {% if about_values %}
 <!-- ─── VALUES ─── -->
 <section class="values reveal">
+  {% set section_heads = content.about.get('section_heads', {}) %}
   <div class="values-head">
-    <div class="section-eyebrow en" style="margin: 0 auto;">What Guides Us</div>
-    <div class="section-eyebrow ar" style="margin: 0 auto;">ما يوجّهنا</div>
-    <h2 class="section-title"><span class="en">Our Values</span><span class="ar">قيمنا</span></h2>
+    <div class="section-eyebrow en" style="margin: 0 auto;">{{ section_heads.get('values_eyebrow_en') or 'What Guides Us' }}</div>
+    <div class="section-eyebrow ar" style="margin: 0 auto;">{{ section_heads.get('values_eyebrow_ar') or 'ما يوجّهنا' }}</div>
+    <h2 class="section-title"><span class="en">{{ section_heads.get('values_heading_en') or 'Our Values' }}</span><span class="ar">{{ section_heads.get('values_heading_ar') or 'قيمنا' }}</span></h2>
   </div>
 
   <div class="values-grid">
@@ -523,10 +527,11 @@
   '<circle cx="24" cy="10" r="4"/><circle cx="10" cy="34" r="4"/><circle cx="38" cy="34" r="4"/><path d="M24 14 L11 30 M24 14 L37 30 M14 34 L34 34"/>'
 ] %}
 <section class="leadership reveal">
+  {% set section_heads = content.about.get('section_heads', {}) %}
   <div class="lead-head">
-    <div class="section-eyebrow en" style="margin: 0 auto;">Recognition</div>
-    <div class="section-eyebrow ar" style="margin: 0 auto;">تقدير وشراكات</div>
-    <h2 class="section-title"><span class="en">Partners &amp; Supporters</span><span class="ar">شركاؤنا والجهات الداعمة</span></h2>
+    <div class="section-eyebrow en" style="margin: 0 auto;">{{ section_heads.get('partners_eyebrow_en') or 'Recognition' }}</div>
+    <div class="section-eyebrow ar" style="margin: 0 auto;">{{ section_heads.get('partners_eyebrow_ar') or 'تقدير وشراكات' }}</div>
+    <h2 class="section-title"><span class="en">{{ section_heads.get('partners_heading_en') or 'Partners & Supporters' }}</span><span class="ar">{{ section_heads.get('partners_heading_ar') or 'شركاؤنا والجهات الداعمة' }}</span></h2>
     <p class="en" style="margin-top: 18px; color: var(--gray);">{{ partners.get('intro_en', 'Our work has been recognized internationally and supported by leading organizations committed to peacebuilding and cultural development.') }}</p>
     <p class="ar" style="margin-top: 18px; color: var(--gray); font-family: 'Zain', sans-serif;">{{ partners.get('intro_ar', 'حظي عملنا باعتراف دولي ودعم من منظمات رائدة ملتزمة ببناء السلام والتنمية الثقافية.') }}</p>
   </div>
@@ -547,9 +552,10 @@
 
 <!-- ─── CTA ─── -->
 <section class="cta-band reveal">
-  <div class="section-eyebrow en" style="margin: 0 auto;">Connect With Us</div>
-  <div class="section-eyebrow ar" style="margin: 0 auto;">تواصل معنا</div>
-  <h2 class="section-title" style="margin-top: 22px;"><span class="en">Support our work</span><span class="ar">ادعموا عملنا</span></h2>
+  {% set section_heads = content.about.get('section_heads', {}) %}
+  <div class="section-eyebrow en" style="margin: 0 auto;">{{ section_heads.get('cta_eyebrow_en') or 'Connect With Us' }}</div>
+  <div class="section-eyebrow ar" style="margin: 0 auto;">{{ section_heads.get('cta_eyebrow_ar') or 'تواصل معنا' }}</div>
+  <h2 class="section-title" style="margin-top: 22px;"><span class="en">{{ section_heads.get('cta_heading_en') or 'Support our work' }}</span><span class="ar">{{ section_heads.get('cta_heading_ar') or 'ادعموا عملنا' }}</span></h2>
   <p class="en" style="max-width: 540px; margin: 22px auto 0; color: var(--gray);">{{ content.about.get('cta_en', 'We are a registered cultural and civic association. Our work is made possible through partnerships, grants, and a growing community of supporters who believe art is a human right.') }}</p>
   <p class="ar" style="max-width: 540px; margin: 22px auto 0; color: var(--gray); font-family: 'Zain', sans-serif;">{{ content.about.get('cta_ar', 'نحن جمعية ثقافية ومدنية مسجلة. يتحقق عملنا بفضل الشراكات والمنح ومجتمع متنامٍ من المؤيدين الذين يؤمنون بأن الفن حق للجميع.') }}</p>
   <div style="display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 38px;">

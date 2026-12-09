@@ -1,6 +1,8 @@
 import os
+import re
 from flask import Flask, request
 from flask_wtf import CSRFProtect
+from markupsafe import Markup, escape
 from .config import Config
 
 _root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,6 +39,14 @@ def create_app(config_object=Config):
         if lang not in ('en', 'ar'):
             lang = 'en'
         return dict(lang=lang, text_dir='rtl' if lang == 'ar' else 'ltr')
+
+    @app.template_filter('emphasis')
+    def emphasis_filter(text):
+        # Lets dashboard editors highlight a phrase with *asterisks* instead
+        # of needing to write HTML — escape first so user input can't inject
+        # markup, then turn the (now-escaped-safe) *markers* into <em>.
+        escaped = str(escape(text or ''))
+        return Markup(re.sub(r'\*(.+?)\*', r'<em>\1</em>', escaped))
 
     @app.template_global('asset_url')
     def asset_url(filename):

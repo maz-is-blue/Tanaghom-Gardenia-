@@ -6,6 +6,69 @@
 {% set stats = data.get('stats', []) %}
 {% set story = data.get('story', {}) %}
 {% set goals = data.get('goals', {}) %}
+{% set about_page = data.get('page', {}) %}
+{% set about_mission = data.get('mission', {}) %}
+{% set section_heads = data.get('section_heads', {}) %}
+
+<div class="card">
+  <div class="card-title">Page Header &amp; Mission <span class="tag">Bilingual</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">The top banner of the About page (eyebrow label, title, subtitle) and the "Mission" headline right below it. To highlight a phrase in gold italics (like the word "Us" in the title, or "art with citizenship" in the Mission headline), wrap it in asterisks, e.g. <code>About *Us*</code>.</p>
+  <form method="POST" action="/admin/about/save-page-head">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow label — English</label>
+        <input type="text" name="eyebrow_en" value="{{ about_page.get('eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow label — Arabic</label>
+        <input type="text" name="eyebrow_ar" value="{{ about_page.get('eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Title — English (use *word* to highlight)</label>
+        <input type="text" name="title_en" value="{{ about_page.get('title_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Title — Arabic</label>
+        <input type="text" name="title_ar" value="{{ about_page.get('title_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Subtitle — English <span class="tag" style="background:rgba(245,208,0,.15);color:var(--gold)">Pending review</span></label>
+        <textarea name="subtitle_en">{{ about_page.get('subtitle_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Subtitle — Arabic <span class="tag" style="background:rgba(245,208,0,.15);color:var(--gold)">Pending review</span></label>
+        <textarea name="subtitle_ar" class="ar">{{ about_page.get('subtitle_ar','') }}</textarea>
+      </div>
+    </div>
+    <hr style="border-color:var(--line);margin:24px 0">
+    <div class="frow">
+      <div class="fg">
+        <label>Mission eyebrow — English</label>
+        <input type="text" name="mission_eyebrow_en" value="{{ about_mission.get('eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Mission eyebrow — Arabic</label>
+        <input type="text" name="mission_eyebrow_ar" value="{{ about_mission.get('eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Mission headline — English (use *phrase* to highlight)</label>
+        <textarea name="mission_headline_en">{{ about_mission.get('headline_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Mission headline — Arabic</label>
+        <textarea name="mission_headline_ar" class="ar">{{ about_mission.get('headline_ar','') }}</textarea>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-gold">Save Page Header &amp; Mission</button>
+  </form>
+</div>
 
 <div class="card">
   <div class="card-title">Our Story <span class="tag">Bilingual</span></div>
@@ -338,6 +401,102 @@
     <p style="color:var(--gray);font-size:13px;margin-bottom:16px">No stats defined yet. Add them below.</p>
     {% endfor %}
     <button type="submit" class="btn btn-gold">Save Stats</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-title">Section Headings &amp; Eyebrows <span class="tag">Goals · Values · Partners · Support</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">The small label and big heading above each of these 4 sections on the About page. The items inside each section (goals, values, partner cards) have their own cards above/below.</p>
+  <form method="POST" action="/admin/about/save-section-heads">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Our Goals section</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="goals_eyebrow_en" value="{{ section_heads.get('goals_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="goals_eyebrow_ar" value="{{ section_heads.get('goals_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="goals_heading_en" value="{{ section_heads.get('goals_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="goals_heading_ar" value="{{ section_heads.get('goals_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Our Values section</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="values_eyebrow_en" value="{{ section_heads.get('values_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="values_eyebrow_ar" value="{{ section_heads.get('values_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="values_heading_en" value="{{ section_heads.get('values_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="values_heading_ar" value="{{ section_heads.get('values_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Partners &amp; Supporters section</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="partners_eyebrow_en" value="{{ section_heads.get('partners_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="partners_eyebrow_ar" value="{{ section_heads.get('partners_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="partners_heading_en" value="{{ section_heads.get('partners_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="partners_heading_ar" value="{{ section_heads.get('partners_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Support Our Work section</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="cta_eyebrow_en" value="{{ section_heads.get('cta_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="cta_eyebrow_ar" value="{{ section_heads.get('cta_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="cta_heading_en" value="{{ section_heads.get('cta_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="cta_heading_ar" value="{{ section_heads.get('cta_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-gold">Save Section Headings</button>
   </form>
 </div>
 
