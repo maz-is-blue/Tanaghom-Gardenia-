@@ -4,6 +4,13 @@
 
 {% block head_extra %}
 <style>
+  /* Tabs follow immediately after the page head on this page (no section
+     in between), so trim the shared .page-head's bottom padding here only. */
+  .page-head { padding-bottom: 40px; }
+  @media (max-width: 600px) {
+    .page-head { padding-bottom: 32px; }
+  }
+
   /* ─── tab switcher ─── */
   .choir-tabs-wrap {
     background: var(--black);
