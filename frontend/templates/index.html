@@ -748,10 +748,12 @@
     {% set clef_class = 'intro-clef' %}
     {% set clef_color = 'rgba(107,107,107,0.12)' %}
     {% include '_clef_svg.html' %}
-    <div>
-      {% set sh = content.home.get('section_heads', {}) %}
+    {% set sh = content.home.get('section_heads', {}) %}
+    <div style="grid-column: 1 / -1;">
       <div class="section-eyebrow en">{{ sh.get('story_eyebrow_en') or 'Our Story' }}</div>
       <div class="section-eyebrow ar">{{ sh.get('story_eyebrow_ar') or 'قصتنا' }}</div>
+    </div>
+    <div>
       <p class="intro-lead en" style="margin-top: 26px;">
         {{ intro.get('lead_en', 'A women-led association connecting <em>art with citizenship</em> — using music and choral performance to promote peace, dialogue, and social healing.') | safe }}
       </p>
