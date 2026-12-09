@@ -8,6 +8,104 @@
 {% set stats  = data.get('stats', []) %}
 {% set events = data.get('events', []) %}
 {% set hero_videos = data.get('hero_videos', []) | sort(attribute='order') %}
+{% set section_heads = data.get('section_heads', {}) %}
+
+<!-- Section Headings -->
+<div class="card">
+  <div class="card-title">Section Headings &amp; Eyebrows <span class="tag">Our Story · Upcoming Events · Explore · Get Involved</span></div>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:20px">The small label and heading above each section on the Home page. To highlight a phrase in gold italics, wrap it in asterisks, e.g. <code>Upcoming *Events*</code>.</p>
+  <form method="POST" action="/admin/home/save-section-heads">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Our Story</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="story_eyebrow_en" value="{{ section_heads.get('story_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="story_eyebrow_ar" value="{{ section_heads.get('story_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Upcoming Events</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="events_eyebrow_en" value="{{ section_heads.get('events_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="events_eyebrow_ar" value="{{ section_heads.get('events_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English (use *word* to highlight)</label>
+        <input type="text" name="events_heading_en" value="{{ section_heads.get('events_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="events_heading_ar" value="{{ section_heads.get('events_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Intro line — English</label>
+        <textarea name="events_intro_en">{{ section_heads.get('events_intro_en','') }}</textarea>
+      </div>
+      <div class="fg">
+        <label>Intro line — Arabic</label>
+        <textarea name="events_intro_ar" class="ar">{{ section_heads.get('events_intro_ar','') }}</textarea>
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Explore (highlight cards)</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="explore_eyebrow_en" value="{{ section_heads.get('explore_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="explore_eyebrow_ar" value="{{ section_heads.get('explore_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="explore_heading_en" value="{{ section_heads.get('explore_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="explore_heading_ar" value="{{ section_heads.get('explore_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px">Get Involved</div>
+    <div class="frow">
+      <div class="fg">
+        <label>Eyebrow — English</label>
+        <input type="text" name="involved_eyebrow_en" value="{{ section_heads.get('involved_eyebrow_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Eyebrow — Arabic</label>
+        <input type="text" name="involved_eyebrow_ar" value="{{ section_heads.get('involved_eyebrow_ar','') }}" class="ar">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Heading — English</label>
+        <input type="text" name="involved_heading_en" value="{{ section_heads.get('involved_heading_en','') }}">
+      </div>
+      <div class="fg">
+        <label>Heading — Arabic</label>
+        <input type="text" name="involved_heading_ar" value="{{ section_heads.get('involved_heading_ar','') }}" class="ar">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-gold">Save Section Headings</button>
+  </form>
+</div>
 
 <!-- Hero Section -->
 <div class="card">

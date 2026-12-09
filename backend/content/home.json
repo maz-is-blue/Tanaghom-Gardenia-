@@ -1,4 +1,22 @@
 {
+  "section_heads": {
+    "story_eyebrow_en": "Our Story",
+    "story_eyebrow_ar": "قصتنا",
+    "events_eyebrow_en": "Upcoming",
+    "events_eyebrow_ar": "القادم",
+    "events_heading_en": "Upcoming *Events*",
+    "events_heading_ar": "الفعاليات القادمة",
+    "events_intro_en": "Workshops, dialogues, our music listening club, concerts, and cultural exhibitions.",
+    "events_intro_ar": "ورشات، حوارات، نادي الاستماع الموسيقي، حفلات، ومعارض ثقافية.",
+    "explore_eyebrow_en": "Explore",
+    "explore_eyebrow_ar": "استكشف",
+    "explore_heading_en": "Inside the society",
+    "explore_heading_ar": "داخل الجمعية",
+    "involved_eyebrow_en": "Get Involved",
+    "involved_eyebrow_ar": "شارك معنا",
+    "involved_heading_en": "Join our community.",
+    "involved_heading_ar": "انضم إلى مجتمعنا"
+  },
   "hero": {
     "eyebrow_en": "Non-Profit Cultural & Artistic Association · Est. 2025",
     "eyebrow_ar": "جمعية ثقافية فنية غير ربحية · منذ ٢٠٢٥",

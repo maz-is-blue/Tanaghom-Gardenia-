@@ -104,6 +104,21 @@ def home_page():
     return render_template('admin/home_page.html', active='home',
                            data=load('home', {}))
 
+@admin_bp.route('/home/save-section-heads', methods=['POST'])
+@login_required
+def save_home_section_heads():
+    data = load('home', {})
+    data['section_heads'] = {k: request.form.get(k, '') for k in (
+        'story_eyebrow_en', 'story_eyebrow_ar',
+        'events_eyebrow_en', 'events_eyebrow_ar', 'events_heading_en', 'events_heading_ar',
+        'events_intro_en', 'events_intro_ar',
+        'explore_eyebrow_en', 'explore_eyebrow_ar', 'explore_heading_en', 'explore_heading_ar',
+        'involved_eyebrow_en', 'involved_eyebrow_ar', 'involved_heading_en', 'involved_heading_ar',
+    )}
+    save_content('home', data)
+    flash('Section headings saved.', 'success')
+    return redirect(url_for('admin.home_page'))
+
 @admin_bp.route('/home/save-hero', methods=['POST'])
 @login_required
 def save_hero():
